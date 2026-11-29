@@ -105,8 +105,10 @@ fieldset{border:0;margin:0;padding:0}
 .clear{min-height:44px;border:0;background:none;font-weight:800;font-size:14px;text-decoration:underline;padding:0 4px}
 .last{margin:10px 0 0;font-size:14px;font-weight:800;color:var(--soft)}
 .foot{max-width:1240px;margin:auto;padding:0 max(5vw,16px) 32px;font-size:14px;font-weight:800}
-.res{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:var(--scrim)}
-.rcard{width:min(100%,540px);background:var(--paper);border:4px solid var(--ink);border-radius:30px;box-shadow:0 10px 0 var(--ink);padding:26px 22px 22px;text-align:center;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+/* The card centres with auto margins, not place-items, so a card taller than the screen
+   starts at the top and the overlay scrolls, instead of both ends being cut off. */
+.res{position:fixed;inset:0;z-index:20;display:grid;padding:16px;overflow-y:auto;overscroll-behavior:contain;background:var(--scrim)}
+.rcard{margin:auto;width:min(100%,540px);background:var(--paper);border:4px solid var(--ink);border-radius:30px;box-shadow:0 10px 0 var(--ink);padding:26px 22px 22px;text-align:center;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
 @keyframes pop{0%{transform:scale(.3) rotate(-10deg);opacity:0}100%{transform:none;opacity:1}}
 .rq{margin:0;font-weight:900;font-size:19px}
 .rname{margin:10px 0 8px;font:400 clamp(58px,17vw,108px)/1 var(--disp);color:var(--c);overflow-wrap:anywhere;text-shadow:3px 0 0 var(--ink),-3px 0 0 var(--ink),0 3px 0 var(--ink),0 -3px 0 var(--ink),3px 3px 0 var(--ink),-3px -3px 0 var(--ink),3px -3px 0 var(--ink),-3px 3px 0 var(--ink),2px 8px 0 var(--ink);animation:wob .9s .55s ease-in-out 2}
@@ -128,4 +130,6 @@ fieldset{border:0;margin:0;padding:0}
 @keyframes shake{20%{transform:translateX(-12px) rotate(-2deg)}40%{transform:translateX(10px) rotate(2deg)}60%{transform:translateX(-8px)}80%{transform:translateX(6px)}}
 #cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 @media(max-width:600px){.top{padding-top:14px}.sub{font-size:15px}.msg{font-size:16px}.go{font-size:30px}}
+/* Short screens (a phone in landscape): tighten the result card so its buttons fit without scrolling. */
+@media(max-height:560px){.rcard{padding:16px 18px}.rname{font-size:clamp(40px,16svh,80px);margin:4px 0}.rbtn{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){.rcard,.rname,.spin .b,.win .b{animation:none}.ptr{transition:none}}

@@ -104,7 +104,23 @@ function trombone(){if(!can())return;const t=AC.currentTime+.02;[[0,311.13,.34],
 let flapT;
 function tick(){tickSnd();if(reduce)return;ptr.style.transform='rotate(-22deg)';clearTimeout(flapT);flapT=setTimeout(()=>{ptr.style.transform=''},65)}
 const eOut4=t=>1-(1-t)**4,eOut3=t=>1-(1-t)**3;
-function animate(a,b,dur,ease){return new Promise(res=>{const t0=performance.now();const step=now=>{const t=Math.min(1,(now-t0)/dur);const r=a+(b-a)*ease(t);setRot(r);const pk=Math.floor(r/(360/P));if(pk!==lastPk){lastPk=pk;tick()}if(t<1)requestAnimationFrame(step);else res()};requestAnimationFrame(step)})}
+/* The spin buttons stay disabled until this promise settles, so it must always settle: a sound error
+   skips that one clack, any other error ends the move, and a backup timer ends it if frames stop
+   arriving (a hidden page, or Chrome pausing an iframe it thinks is offscreen). Ending snaps to b,
+   so the wheel always lands on the slice that was picked. */
+function animate(a,b,dur,ease){return new Promise(res=>{
+  const t0=performance.now();let done=false;
+  const end=()=>{if(done)return;done=true;clearTimeout(guard);setRot(b);res()};
+  const guard=setTimeout(end,dur+1000);
+  const step=now=>{
+    if(done)return;
+    try{
+      const t=Math.min(1,(now-t0)/dur),r=a+(b-a)*ease(t);setRot(r);
+      const pk=Math.floor(r/(360/P));if(pk!==lastPk){lastPk=pk;try{tick()}catch(e){}}
+      if(t<1){requestAnimationFrame(step);return}
+    }catch(e){}
+    end()};
+  requestAnimationFrame(step)})}
 let msgT;
 function msgCycle(){const L=SUS.slice().sort(()=>rnd()-.5);let i=0;msg(L[i++]);msgT=setInterval(()=>msg(L[i++%L.length]),1150)}
 const msgStop=()=>clearInterval(msgT);
@@ -153,7 +169,8 @@ function cfStep(){
 }
 let pending=null,appeals=0,winT;
 function celebrate(p){
-  fanfare();confetti();
+  try{fanfare()}catch(e){}/* a sound error must not swallow the result */
+  confetti();
   box.classList.add('win');clearTimeout(winT);winT=setTimeout(()=>box.classList.remove('win'),2600);
   msg(`The wheel has chosen ${p.n}!`);
   setTimeout(()=>openResult(p),reduce?0:250);
@@ -164,7 +181,7 @@ function openResult(p){
   const nm=$('rName');nm.textContent=p.n+'!';nm.style.setProperty('--c',p.c);
   $('rV').textContent=pick(VERD);$('rA').textContent='';
   const card=$('card');card.style.animation='none';void card.offsetWidth;card.style.animation='';
-  $('res').hidden=false;$('ok').focus();
+  const res=$('res');res.hidden=false;res.scrollTop=0;$('ok').focus({preventScroll:true});
 }
 function closeResult(accept){
   if($('res').hidden)return;$('res').hidden=true;
@@ -176,7 +193,7 @@ function closeResult(accept){
 $('ok').addEventListener('click',()=>closeResult(true));
 $('redo').addEventListener('click',()=>{closeResult(false);spin()});
 $('appeal').addEventListener('click',()=>{
-  audioInit();trombone();appeals++;
+  audioInit();try{trombone()}catch(e){}appeals++;
   $('rA').textContent=appeals>2?'Appeals department is closed for the day.':pick(DENY);
   const card=$('card');card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');
 });
