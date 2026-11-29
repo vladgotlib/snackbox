@@ -1,0 +1,132 @@
+/* Not It Wheel keeps its own palette and type: a carnival prize wheel on a sunburst
+   poster by day, the same wheel lit up at night in dark theme. This sheet loads after
+   shared/style.css, so equal-specificity rules here win by source order. */
+:root{
+  color-scheme:light;
+  --bg:#ffd23a;                      /* ground */
+  --ray:#ffe680;                     /* sunburst behind the wheel */
+  --ink:#2b1140;                     /* outlines and hard shadows */
+  --text:#2b1140;
+  --soft:#6a4a7c;                    /* hints */
+  --edge:#2b1140;                    /* form field borders */
+  --card:#fffaf0;                    /* controls panel */
+  --paper:#fff;                      /* rows, fields, chips, result card */
+  --hi:#fff3b0;                      /* highlight fill */
+  --sel:#2b1140; --sel-text:#fff;    /* selected chip */
+  --red:#ff3d2e; --red-text:#ff3d2e;
+  --bulb:#fff3b0;                    /* rim lamps, same in both themes */
+  --shade:rgba(43,17,64,.25);
+  --scrim:rgba(43,17,64,.6);
+  --disp:"Luckiest Guy",Impact,"Arial Black",sans-serif;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#24103a; --ray:#33184f; --ink:#0e0419; --text:#fff3d6; --soft:#c9b3d9; --edge:#9d83b5;
+  --card:#35194f; --paper:#44235f; --hi:#5d3382; --sel:#fff3d6; --sel-text:#24103a;
+  --red-text:#ff8377; --shade:rgba(0,0,0,.4); --scrim:rgba(8,2,14,.72);
+}
+/* Snackbox nav and theme toggle pick up this page's palette in both themes. */
+:root{
+  --color-bg:var(--bg); --color-bg-secondary:var(--card); --color-text:var(--text);
+  --color-text-secondary:var(--soft); --color-border:var(--ink);
+  --color-accent:var(--red); --color-accent-hover:var(--red);
+}
+.nav{position:relative;z-index:3;border-bottom-width:3px}
+/* Elements below set their own display, which would otherwise beat the hidden attribute. */
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{color:var(--text);font:600 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.top{position:relative;z-index:2;max-width:1240px;margin:auto;padding:20px max(5vw,16px) 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{margin:0;font:400 clamp(52px,9vw,84px)/1 var(--disp);color:#fff;letter-spacing:.01em;transform:rotate(-3deg);transform-origin:left center;text-shadow:3px 0 0 var(--ink),-3px 0 0 var(--ink),0 3px 0 var(--ink),0 -3px 0 var(--ink),3px 3px 0 var(--ink),-3px -3px 0 var(--ink),3px -3px 0 var(--ink),-3px 3px 0 var(--ink),2px 8px 0 var(--ink)}
+.sub{margin:8px 0 0;font-weight:900;font-size:17px}
+.mute{flex:none;width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);background:var(--paper);box-shadow:0 4px 0 var(--ink);display:grid;place-items:center;padding:0}
+.mute svg{width:26px;height:26px}
+.mute .off{display:none}
+.mute.is-muted .on{display:none}
+.mute.is-muted .off{display:inline}
+.wrap{max-width:1240px;margin:auto;padding:18px max(5vw,16px) 36px;display:grid;gap:28px;overflow-x:clip}
+@media(min-width:860px){.wrap{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:start}}
+.stage{display:flex;flex-direction:column;align-items:center;gap:16px}
+.wheelbox{position:relative;width:min(100%,560px);aspect-ratio:1;container-type:inline-size}
+.wheelbox::before{content:"";position:absolute;inset:-24%;background:repeating-conic-gradient(var(--ray) 0 7.5deg,transparent 7.5deg 15deg);-webkit-mask:radial-gradient(closest-side,#000 50%,transparent 100%);mask:radial-gradient(closest-side,#000 50%,transparent 100%);pointer-events:none}
+.ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ring .shade{fill:var(--shade)}
+.ring .rim{fill:none;stroke:var(--ink);stroke-width:8}
+.b{fill:var(--bulb);stroke:var(--ink);stroke-width:.5}
+.spin .b{animation:chase .36s steps(1) infinite}
+.spin .b:nth-child(odd){animation-delay:.18s}
+.win .b{animation:chase .16s steps(1) infinite}
+.win .b:nth-child(odd){animation-delay:.08s}
+@keyframes chase{0%{fill:var(--bulb)}50%{fill:var(--red)}}
+#wheel{position:absolute;left:7.5%;top:7.5%;width:85%;height:85%;border-radius:50%;will-change:transform}
+.ptr{position:absolute;left:44.5%;top:-2%;width:11%;transform-origin:50% 30.7%;transition:transform 70ms ease-out;z-index:3;pointer-events:none}
+.ptr svg{display:block;width:100%}
+.hub{position:absolute;left:37%;top:37%;width:26%;height:26%;border-radius:50%;border:5px solid var(--bulb);background:var(--ink);color:#fff;font:400 clamp(17px,6.4cqw,36px)/1 var(--disp);padding:4px 0 0;box-shadow:0 0 0 4px var(--ink),inset 0 -7px 0 rgba(0,0,0,.3);z-index:2;transition:transform .15s}
+.hub:hover:not(:disabled){transform:scale(1.06)}
+.hub:disabled{cursor:default}
+.msg{position:relative;z-index:1;margin:0;width:min(100%,520px);min-height:52px;display:grid;place-items:center;text-align:center;font-weight:900;font-size:18px;line-height:1.25;background:var(--paper);border:3px solid var(--ink);border-radius:999px;padding:8px 22px;box-shadow:0 4px 0 var(--ink)}
+.panel{position:relative;z-index:2;background:var(--card);border:3px solid var(--ink);border-radius:26px;box-shadow:0 7px 0 var(--ink);padding:clamp(16px,3vw,24px);display:grid;gap:24px}
+h2{margin:0 0 10px;font:400 26px/1.05 var(--disp);letter-spacing:.01em}
+fieldset{border:0;margin:0;padding:0}
+.names{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.row{display:flex;align-items:center;background:var(--paper);border:3px solid var(--ink);border-left:12px solid var(--c);border-radius:16px}
+.row label{flex:1;display:flex;align-items:center;gap:12px;min-height:58px;padding:6px 12px;cursor:pointer;font-weight:900;font-size:21px}
+.row input{appearance:none;-webkit-appearance:none;flex:none;width:32px;height:32px;margin:0;padding:0;border:3px solid var(--edge);border-radius:10px;background:var(--paper);display:grid;place-content:center;cursor:pointer}
+.row input:checked{background:var(--c)}
+.row input:checked::after{content:"";width:9px;height:16px;border:solid #fff;border-width:0 4px 4px 0;transform:translateY(-2px) rotate(45deg)}
+.row.off .nm{opacity:.5;text-decoration:line-through;text-decoration-thickness:3px}
+.row label::after{content:attr(data-note);margin-left:auto;font-size:14px;font-weight:800;opacity:.65;text-align:right}
+.x{flex:none;width:44px;height:44px;margin-right:6px;padding:0;border:0;border-radius:12px;background:none;font-size:28px;font-weight:900;line-height:1}
+.x:hover{background:var(--hi)}
+.add{display:flex;gap:10px;margin-top:12px;align-items:center}
+.add input,.task{flex:1;width:100%;min-height:50px;font-size:17px;font-weight:800;border:3px dashed var(--edge);border-radius:14px;padding:0 14px;background:var(--paper)}
+/* shared/style.css recolours the border of a focused input; the red outline above is the focus cue here. */
+.row input:focus,.add input:focus,.task:focus{border-color:var(--edge)}
+:root[data-theme="dark"] ::placeholder{color:var(--soft);opacity:1}
+.plus{flex:none;width:54px;height:54px;border-radius:50%;border:3px solid var(--ink);background:var(--hi);box-shadow:0 4px 0 var(--ink);display:grid;place-items:center;padding:0}
+.plus svg{width:24px;height:24px}
+.plus:active,.btn:active,.go:active:not(:disabled),.chip:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.hint{margin:8px 0 0;font-size:14px;font-weight:800;color:var(--soft);min-height:1.4em}
+.task{border-style:solid}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{min-height:44px;padding:0 14px;border:3px solid var(--ink);border-radius:999px;background:var(--paper);font-weight:800;font-size:15px;box-shadow:0 3px 0 var(--ink)}
+.chip.on{background:var(--sel);color:var(--sel-text)}
+.go{width:100%;min-height:76px;border:3px solid var(--ink);border-radius:20px;background:var(--red);color:#fff;font:400 34px/1 var(--disp);padding:6px 6px 0;letter-spacing:.02em;text-shadow:2px 3px 0 var(--ink);box-shadow:0 7px 0 var(--ink)}
+.go:disabled{opacity:.6;cursor:default}
+.tally{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tally li{display:grid;grid-template-columns:minmax(4.5em,auto) minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-weight:900}
+.tb{height:16px;border:2px solid var(--ink);border-radius:9px;background:var(--paper);overflow:hidden}
+.tb i{display:block;height:100%;background:var(--c);transition:width .5s}
+.tv{text-align:right;font-variant-numeric:tabular-nums;font-size:18px}
+.thead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.clear{min-height:44px;border:0;background:none;font-weight:800;font-size:14px;text-decoration:underline;padding:0 4px}
+.last{margin:10px 0 0;font-size:14px;font-weight:800;color:var(--soft)}
+.foot{max-width:1240px;margin:auto;padding:0 max(5vw,16px) 32px;font-size:14px;font-weight:800}
+.res{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:var(--scrim)}
+.rcard{width:min(100%,540px);background:var(--paper);border:4px solid var(--ink);border-radius:30px;box-shadow:0 10px 0 var(--ink);padding:26px 22px 22px;text-align:center;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.3) rotate(-10deg);opacity:0}100%{transform:none;opacity:1}}
+.rq{margin:0;font-weight:900;font-size:19px}
+.rname{margin:10px 0 8px;font:400 clamp(58px,17vw,108px)/1 var(--disp);color:var(--c);overflow-wrap:anywhere;text-shadow:3px 0 0 var(--ink),-3px 0 0 var(--ink),0 3px 0 var(--ink),0 -3px 0 var(--ink),3px 3px 0 var(--ink),-3px -3px 0 var(--ink),3px -3px 0 var(--ink),-3px 3px 0 var(--ink),2px 8px 0 var(--ink);animation:wob .9s .55s ease-in-out 2}
+@keyframes wob{0%,100%{transform:none}25%{transform:rotate(-5deg) scale(1.08)}75%{transform:rotate(5deg) scale(1.08)}}
+.rv{margin:0;font-weight:800;font-size:17px}
+.ra{margin:10px 0 0;min-height:1.5em;color:var(--red-text);font-weight:900;font-size:17px}
+.rbtn{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.btn{min-height:50px;padding:0 18px;border:3px solid var(--ink);border-radius:14px;background:var(--hi);font-weight:900;font-size:17px;box-shadow:0 4px 0 var(--ink)}
+.btn.big{background:var(--red);color:#fff}
+/* shared/style.css gives every button:hover the accent background, and button:hover
+   outranks a single class, so each button restates its own hover background. */
+.mute:hover,.chip:hover{background:var(--paper)}
+.chip.on:hover{background:var(--sel)}
+.hub:hover{background:var(--ink)}
+.plus:hover,.btn:hover{background:var(--hi)}
+.go:hover,.btn.big:hover{background:var(--red)}
+.clear:hover{background:none}
+.shake{animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-12px) rotate(-2deg)}40%{transform:translateX(10px) rotate(2deg)}60%{transform:translateX(-8px)}80%{transform:translateX(6px)}}
+#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+@media(max-width:600px){.top{padding-top:14px}.sub{font-size:15px}.msg{font-size:16px}.go{font-size:30px}}
+@media(prefers-reduced-motion:reduce){.rcard,.rname,.spin .b,.win .b{animation:none}.ptr{transition:none}}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Not It Wheel — Snackbox</title>
+  <script>
+    (function(){var t=localStorage.getItem('snackbox-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@600;800;900&display=swap">
+  <link rel="stylesheet" href="../../shared/style.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="nav">
+    <a href="../../" class="nav__brand">Snackbox</a>
+    <span class="nav__spacer"></span>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">&#9790;</button>
+  </nav>
+
+  <header class="top">
+    <div>
+      <h1>Not It!</h1>
+      <p class="sub">The official wheel for when nobody volunteers.</p>
+    </div>
+    <button class="mute" id="mute" aria-label="Sound on" title="Sound">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#ffd23a"/><g class="on"><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></g><g class="off"><path d="M16 9l6 6M22 9l-6 6"/></g></svg>
+    </button>
+  </header>
+
+  <main class="wrap">
+    <section class="stage" aria-label="Wheel">
+      <div class="wheelbox" id="box">
+        <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+          <circle class="shade" cx="50" cy="53" r="49"/>
+          <circle class="rim" cx="50" cy="50" r="46"/>
+          <g id="bulbs"></g>
+        </svg>
+        <canvas id="wheel" aria-hidden="true"></canvas>
+        <div class="ptr" id="ptr" aria-hidden="true">
+          <svg viewBox="0 0 40 60"><path d="M20 58 L5 24 A16 16 0 1 1 35 24 Z" fill="#ff3d2e" stroke="#2b1140" stroke-width="3.5" stroke-linejoin="round"/><circle cx="20" cy="18.4" r="6" fill="#fff3b0" stroke="#2b1140" stroke-width="3"/><path d="M10 15a11 11 0 0 1 6-7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"/></svg>
+        </div>
+        <button class="hub" id="hub" aria-label="Spin the wheel">SPIN</button>
+      </div>
+      <p class="msg" id="msg" aria-live="polite">Nobody volunteered? Hit spin.</p>
+    </section>
+
+    <section class="panel" aria-label="Controls">
+      <fieldset id="fs">
+        <h2>Who's in?</h2>
+        <ul class="names" id="names"></ul>
+        <form class="add" id="addF" autocomplete="off">
+          <input id="newName" maxlength="16" placeholder="Add a name" aria-label="Add a name">
+          <button class="plus" type="submit" aria-label="Add name"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></button>
+        </form>
+        <p class="hint" id="hint"></p>
+      </fieldset>
+
+      <div>
+        <h2><label for="task">Who has to…</label></h2>
+        <input class="task" id="task" maxlength="40" placeholder="empty the dishwasher (optional)">
+        <div class="chips" id="chips">
+          <button class="chip" data-t="set the table">set the table</button>
+          <button class="chip" data-t="take out the trash">take out the trash</button>
+          <button class="chip" data-t="empty the dishwasher">empty the dishwasher</button>
+          <button class="chip" data-t="go first">go first</button>
+          <button class="chip" data-t="pick the movie">pick the movie</button>
+        </div>
+      </div>
+
+      <button class="go" id="go">Spin the wheel!</button>
+
+      <div>
+        <div class="thead"><h2>Times picked</h2><button class="clear" id="clear">Clear</button></div>
+        <ul class="tally" id="tally"></ul>
+        <p class="last" id="last"></p>
+      </div>
+    </section>
+  </main>
+
+  <p class="foot">Every name on the wheel gets an exactly equal slice, and the pick comes from your device's secure random generator. Nobody can rig it. Not even Dad.</p>
+
+  <div class="res" id="res" hidden>
+    <div class="rcard" id="card" role="dialog" aria-modal="true" aria-labelledby="rName">
+      <p class="rq" id="rQ"></p>
+      <p class="rname" id="rName"></p>
+      <p class="rv" id="rV"></p>
+      <p class="ra" id="rA" aria-live="polite"></p>
+      <div class="rbtn">
+        <button class="btn big" id="ok">OK, fine</button>
+        <button class="btn" id="redo">Do-over</button>
+        <button class="btn" id="appeal">I appeal!</button>
+      </div>
+    </div>
+  </div>
+  <canvas id="cf" aria-hidden="true"></canvas>
+
+  <script src="../../shared/theme.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
