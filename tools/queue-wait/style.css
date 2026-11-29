@@ -21,11 +21,6 @@
   padding: 0.75rem 1rem 2.5rem;
 }
 
-.qw h1 {
-  font-size: 1.15rem;
-  margin-bottom: 0.6rem;
-}
-
 /* ---------- split-flap board ---------- */
 .board,
 .board:hover {

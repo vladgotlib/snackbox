@@ -58,3 +58,4 @@ Hosted on Cloudflare Pages. Push to `main` triggers deploy. Build command: none.
 - The front page (`index.html`) is a static listing organized into three sections: Games, Tools, Math
 - Keep things minimal. No unnecessary dependencies, libraries, or abstractions.
 - Shared styles (nav, layout, typography) go in `shared/style.css`
+- Every app page uses the same top nav: a `← Home` back link, the app name centered as `<h1 class="nav__title">` (the front-page card name, without the emoji), and the theme toggle. Apps don't repeat their name in the page body. Copy the `<header class="nav">` block from any existing app.

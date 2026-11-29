@@ -173,10 +173,9 @@
 
 /* === View mode =========================================================
    Entered when the page loads from a shared link (a valid ?date= param).
-   The visitor is here to see the calendar, not to edit it: the form and the
-   tool's own h1 go away, and the event headline becomes the page title. */
+   The visitor is here to see the calendar, not to edit it: the form goes
+   away, and the event headline is the first thing under the nav. */
 
-body.cd-view .app-container > h1,
 body.cd-view .cd-controls {
   display: none;
 }
@@ -340,10 +339,6 @@ body.cd-view .cd-headline {
   .app-container {
     padding: 1.25rem 0.75rem;
     text-align: left;
-  }
-
-  .app-container h1 {
-    font-size: 1.6rem;
   }
 
   /* One field per row. The desktop row centers whatever wraps, which left

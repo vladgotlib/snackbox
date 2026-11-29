@@ -43,7 +43,7 @@
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
 .wrap{max-width:640px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:14px 56px;display:flex;flex-direction:column;gap:28px}
-h1,h2{text-wrap:balance}
+h2,.state{text-wrap:balance}
 h2{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.01em;margin:0;line-height:1.15}
 button{font:inherit;color:inherit}
 /* shared/style.css gives every button:hover the accent background, and button:hover
@@ -52,9 +52,7 @@ input:focus-visible,button:focus-visible,.chart:focus-visible{outline:2px solid 
 
 /* header */
 .head{display:flex;flex-direction:column;gap:12px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.015em}
-.brand svg{width:30px;height:20px;fill:none;stroke:var(--amber);stroke-width:2.4;stroke-linecap:round}
+.top{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
 .me{font-size:14px;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 14px;min-height:38px;display:inline-flex;gap:10px;align-items:center;cursor:pointer}
 .me:hover{background:transparent}
 .me .edit{color:var(--amber);font-weight:700}

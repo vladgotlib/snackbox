@@ -14,16 +14,15 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav class="nav">
-    <a href="../../" class="nav__brand">Snackbox</a>
-    <span class="nav__spacer"></span>
+  <header class="nav">
+    <a href="../../" class="nav__back"><span aria-hidden="true">&larr;</span> Home</a>
+    <h1 class="nav__title">Buzz Curve</h1>
     <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">&#9790;</button>
-  </nav>
+  </header>
 
   <div class="wrap">
     <div class="head">
       <header class="top">
-        <div class="brand"><svg viewBox="0 0 30 20" aria-hidden="true"><path d="M2 18c5 0 6-15 11-15s7 11 15 15"/></svg><span>Buzz Curve</span></div>
         <button class="me" id="meBtn" type="button" aria-expanded="false" aria-controls="settings"><span id="meSummary">180 lb · male · light snack</span><span class="edit">Edit</span></button>
       </header>
       <section id="settings" class="settings" hidden aria-label="About you">
@@ -48,7 +47,7 @@
         <span class="pill" id="trendPill" hidden>Rising</span>
         <button class="link back" id="backNow" type="button" hidden>Back to now</button>
       </div>
-      <h1 class="state" id="stateName">Sober</h1>
+      <p class="state" id="stateName">Sober</p>
       <p class="words" id="words">clear-headed, baseline</p>
       <div class="bac-row"><span class="bac" id="bacVal">0.000<small>%</small></span><span class="bac-note" id="bacNote">estimated blood alcohol</span></div>
       <p class="story" id="story"></p>

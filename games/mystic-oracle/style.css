@@ -48,21 +48,6 @@ body {
     padding: 20px;
 }
 
-h1 {
-    font-family: 'Cinzel', serif;
-    font-size: 3em;
-    font-weight: 600;
-    margin-bottom: 0.5em;
-    color: #c9a961;
-    text-shadow: 0 0 20px rgba(201, 169, 97, 0.5);
-    animation: glow 2s ease-in-out infinite alternate;
-}
-
-@keyframes glow {
-    from { text-shadow: 0 0 20px rgba(201, 169, 97, 0.5); }
-    to { text-shadow: 0 0 30px rgba(201, 169, 97, 0.8), 0 0 40px rgba(201, 169, 97, 0.4); }
-}
-
 .instructions {
     font-size: 1.2em;
     margin-bottom: 2em;
