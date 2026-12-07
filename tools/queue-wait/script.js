@@ -13,12 +13,15 @@ function usable(observations) {
   return observations.filter(function (o) { return !o.void; });
 }
 
-/* Linear regression of timestamp against number, extrapolated to your number. */
+/* The rate is a least-squares fit of timestamp against number over every usable log.
+   The position is anchored on the latest log: that number was seen being called, so the
+   estimate starts there and advances at the fitted rate until the next log resets it. */
 function estimate(observations, yourNumber, now) {
   var obs = usable(observations);
   if (yourNumber == null || obs.length === 0) return { state: 'setup' };
 
-  var latest = Math.max.apply(null, obs.map(function (o) { return o.number; }));
+  const anchor = obs.reduce((a, o) => (o.number > a.number ? o : a));
+  var latest = anchor.number;
   if (latest >= yourNumber) return { state: 'called', latest: latest };
 
   var ahead = yourNumber - latest - 1;
@@ -37,11 +40,13 @@ function estimate(observations, yourNumber, now) {
   var slope = sxy / sxx;
   if (slope <= 0) return { state: 'off', latest: latest, ahead: ahead };
 
-  var callAt = my + slope * (yourNumber - mx);
+  var callAt = anchor.timestamp + slope * (yourNumber - latest);
+  const passed = Math.max(0, Math.floor((now - anchor.timestamp) / slope));
   return {
     state: 'waiting',
     latest: latest,
     ahead: ahead,
+    estNumber: Math.min(yourNumber, latest + passed),
     callAt: callAt,
     waitMs: Math.max(0, callAt - now),
     overdue: callAt < now,
@@ -205,6 +210,7 @@ var boardTimer = null;
 var stampText = '';
 var shiftTimer = null;
 var STAMPS = { ready: 'GET READY', next: "YOU'RE NEXT", turn: 'YOUR TURN!' };
+const BOARD_HINT = 'tap the board if numbers jumped';
 
 function $(id) { return document.getElementById(id); }
 
@@ -461,11 +467,21 @@ function tick() {
     sub = 'head to the counter';
   }
 
+  /* Between logs the estimate runs ahead of the last number seen; everything it drives says "probably". */
+  const est = e.state === 'waiting' && e.estNumber > e.latest ? e.estNumber : null;
+
   if (e.state === 'called') cap = 'Nobody ahead of you';
   else if (e.state === 'setup') cap = '';
   else if (e.ahead === 0) cap = "You're next!";
+  else if (est !== null && est >= state.yourNumber) cap = 'probably your turn — check the board';
+  else if (est !== null && est === state.yourNumber - 1) cap = "probably you're next";
+  else if (est !== null) cap = `probably ${state.yourNumber - est - 1} ahead of you · ~${e.minPerNum.toFixed(1)} min each`;
   else if (e.state === 'waiting') cap = e.ahead + ' ahead of you · ~' + e.minPerNum.toFixed(1) + ' min each';
   else cap = e.ahead + ' ahead of you';
+
+  setText('board-hint', est === null ? BOARD_HINT : `probably #${est} by now`);
+  $('board-hint').classList.toggle('est', est !== null);
+  for (const [k, el] of stubEls) el.classList.toggle('gone', est !== null && k <= est);
 
   setText('countdown-label', label);
   setText('countdown', cd);

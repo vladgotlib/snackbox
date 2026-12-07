@@ -19,6 +19,35 @@ test('estimate while waiting', () => {
   assert.equal(e.waitMs, 27.5 * MIN);
   assert.equal(e.minPerNum, 2.5);
   assert.equal(e.overdue, false);
+  assert.equal(e.estNumber, 34);
+});
+
+test('rate is a least-squares fit over every usable log', () => {
+  const at = (number, min) => ({ number, timestamp: T0 + min * MIN });
+  const three = [at(10, 0), at(11, 1), at(12, 3)];
+  assert.equal(Q.estimate(three, 45, T0).minPerNum, 1.5);
+  // First-vs-last would say 4 min / 3 numbers = 1.33; the fit weighs the uneven middle too.
+  assert.equal(Q.estimate([...three, at(13, 4)], 45, T0).minPerNum, 1.4);
+});
+
+test('estimate is anchored on the latest log, not on the fitted line', () => {
+  const at = (number, min) => ({ number, timestamp: T0 + min * MIN });
+  // Four quick numbers, then a slow one: the fitted line alone would already be past 15 at minute 20.
+  const obs = [at(10, 0), at(11, 1), at(12, 2), at(13, 3), at(14, 20)];
+  const e = Q.estimate(obs, 45, T0 + 20 * MIN);
+  assert.equal(e.minPerNum, 4.2);
+  assert.equal(e.estNumber, 14);
+  assert.equal(e.callAt, T0 + (20 + 4.2 * 31) * MIN);
+});
+
+test('estNumber advances at the fitted rate and stops at your number', () => {
+  const est = (min) => Q.estimate(line(), 45, T0 + min * MIN).estNumber;
+  assert.equal(est(5), 34); // clock behind the latest log
+  assert.equal(est(12.4), 34);
+  assert.equal(est(12.5), 35);
+  assert.equal(est(20), 38);
+  assert.equal(est(37.5), 45); // the moment the countdown hits zero
+  assert.equal(est(100), 45);
 });
 
 test('estimate past the call time is overdue with zero wait', () => {
