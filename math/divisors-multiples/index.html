@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Divisors &amp; Multiples — Snackbox</title>
+  <script>
+    (function(){var t=localStorage.getItem('snackbox-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)})();
+  </script>
+  <link rel="stylesheet" href="../../shared/style.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a href="../../" class="nav__back"><span aria-hidden="true">&larr;</span> Home</a>
+    <h1 class="nav__title">Divisors &amp; Multiples</h1>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">&#9790;</button>
+  </header>
+
+  <div class="app-container">
+    <label class="dm-label" for="dm-input">Type a whole number</label>
+    <input type="text" id="dm-input" class="dm-input" inputmode="numeric" autocomplete="off" placeholder="e.g. 24" autofocus>
+
+    <p class="dm-message" id="dm-message" role="status"></p>
+
+    <div class="dm-results" id="dm-results" hidden>
+      <section class="dm-section">
+        <h2>Divisors</h2>
+        <p class="dm-note" id="dm-divisor-note"></p>
+        <ul class="dm-chips" id="dm-pairs"></ul>
+        <p class="dm-flat" id="dm-flat"></p>
+      </section>
+
+      <section class="dm-section">
+        <h2>Multiples</h2>
+        <ul class="dm-chips" id="dm-multiples"></ul>
+        <button type="button" class="dm-more" id="dm-more">Show more</button>
+      </section>
+    </div>
+  </div>
+
+  <script src="../../shared/theme.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
