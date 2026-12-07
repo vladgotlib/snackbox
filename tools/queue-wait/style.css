@@ -64,13 +64,15 @@
   display: block;
   color: #6b6f78;
   font-size: 11px;
+  line-height: 22px; /* fixed, so the board keeps its height when the estimate swaps in */
   margin-top: 6px;
 }
 
 /* the running estimate, between logs */
 .board__hint.est {
   color: #fbbf24;
-  font-weight: 700;
+  font: 700 17px/22px var(--mono);
+  letter-spacing: 0.04em;
   text-shadow: 0 0 8px rgba(251, 191, 36, 0.45);
 }
 
