@@ -1,0 +1,172 @@
+/* Periscope Depth keeps its own palette and type. Layout: the nav on top, then one
+   full-bleed canvas filling the rest of the screen. A round periscope view sits dead
+   center; the four corners of the dark housing carry the instruments. Single committed
+   look (dark housing, pale dawn scene), so the page is the same in both site themes.
+   This sheet loads after shared/style.css, so equal-specificity rules here win by
+   source order. */
+:root {
+  color-scheme: dark;
+  --housing: #0a0f13;
+  --bezel: #172027;
+  --ink: #e2e8e2;
+  --dim: #8a9798;
+  --signal: #ff6a2b;
+  --sky-top: #7f97a1;
+  --sky-low: #e3d9c3;
+  --sea-far: #6f8c8f;
+  --sea-near: #173038;
+  --ship: #161d21;
+  --haze: #a9b7b3;
+  --wake: #f2f7f3;
+  --steel-lo: #11171b;
+  --steel-hi: #8698a0;
+  --brass-lo: #553c18;
+  --brass-hi: #f0cc82;
+  --f-num: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --f-label: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --r: 180px;   /* periscope view radius; script.js keeps it in step with the canvas */
+}
+/* Snackbox nav and theme toggle pick up this page's palette in both themes. */
+:root,
+:root[data-theme="dark"] {
+  --color-bg: var(--housing); --color-bg-secondary: var(--housing); --color-text: var(--ink);
+  --color-text-secondary: var(--dim); --color-border: var(--bezel);
+  --color-accent: var(--signal); --color-accent-hover: var(--signal);
+}
+/* Elements below set their own display, which would otherwise beat the hidden attribute. */
+[hidden] { display: none !important; }
+
+html, body { height: 100%; }
+html { background: var(--housing); }
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 0;
+  background: var(--housing);
+  color: var(--ink);
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.nav { flex: none; }
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding-inline: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: var(--f-label);
+  font-size: 14px;
+  line-height: normal;
+  -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#view {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+.hud {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 14px;
+  pointer-events: none;
+}
+.hud.top { align-items: flex-start; }
+.hud.bottom { align-items: flex-end; }
+.inst { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.inst.right { align-items: flex-end; text-align: right; }
+.lbl {
+  font-size: 10px; font-weight: 500;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--dim);
+}
+.num {
+  font-family: var(--f-num); font-weight: 600;
+  font-size: 30px; line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .01em;
+}
+.num.sm { font-size: 20px; color: var(--dim); }
+.streak {
+  font-family: var(--f-num); font-weight: 700; font-size: 16px; line-height: 1;
+  color: var(--signal); letter-spacing: .04em;
+  min-height: 16px;
+}
+.pips { display: flex; gap: 4px; height: 20px; align-items: flex-end; }
+.pips i {
+  width: 8px; height: 20px; border-radius: 3px 3px 1px 1px;
+  border: 1px solid var(--dim); opacity: .45;
+  transition: background-color .2s, opacity .2s, transform .2s;
+}
+.pips i.on { background: var(--ink); border-color: var(--ink); opacity: 1; }
+.pips i.new { background: var(--signal); border-color: var(--signal); transform: translateY(-3px); }
+#snd {
+  pointer-events: auto;
+  font: 500 10px/1 var(--f-label);
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--dim);
+  background: none; border: 1px solid transparent; border-radius: 2px;
+  padding: 8px 0 8px 8px; margin: -8px 0;
+  cursor: pointer;
+}
+#snd:hover { color: var(--ink); }
+#snd:focus-visible, #go:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+
+.panel {
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(var(--r) * 1.3); max-width: 440px;
+  display: flex; flex-direction: column; align-items: center;
+  gap: calc(var(--r) * .06);
+  text-align: center;
+}
+.panel section { display: flex; flex-direction: column; align-items: center; gap: calc(var(--r) * .045); }
+.eyebrow {
+  font-size: clamp(9px, calc(var(--r) * .05), 12px);
+  letter-spacing: .16em; text-transform: uppercase; color: var(--dim);
+}
+.eyebrow.record { color: var(--signal); }
+.body {
+  font-family: var(--f-num); font-weight: 500;
+  font-size: clamp(15px, calc(var(--r) * .09), 21px);
+  line-height: 1.3; text-wrap: balance;
+}
+.big {
+  font-family: var(--f-num); font-weight: 700;
+  font-size: clamp(44px, calc(var(--r) * .34), 108px);
+  line-height: .9; font-variant-numeric: tabular-nums;
+}
+.unit { font-size: clamp(9px, calc(var(--r) * .05), 12px); letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+.rating { font-family: var(--f-num); font-weight: 600; font-size: clamp(15px, calc(var(--r) * .09), 22px); line-height: 1.1; }
+.stats { display: flex; gap: calc(var(--r) * .14); justify-content: center; }
+.stats div { display: flex; flex-direction: column-reverse; gap: 4px; align-items: center; }
+.stats dt { font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.stats dd { font-family: var(--f-num); font-weight: 600; font-size: clamp(16px, calc(var(--r) * .1), 24px); line-height: 1; font-variant-numeric: tabular-nums; }
+#go {
+  font-family: var(--f-num); font-weight: 700;
+  font-size: clamp(15px, calc(var(--r) * .085), 20px);
+  line-height: normal;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--housing); background: var(--ink);
+  border: 0; border-radius: 2px;
+  padding: .6em 1.5em .55em;
+  cursor: pointer;
+  transition: background-color .15s, transform .1s;
+}
+#go:hover { background: var(--signal); }
+#go:active { transform: translateY(1px); }
+.fine {
+  font-size: clamp(9px, calc(var(--r) * .048), 11px);
+  line-height: 1.5; color: var(--dim); letter-spacing: .04em;
+  max-width: 32ch;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pips i, #go { transition: none; }
+}

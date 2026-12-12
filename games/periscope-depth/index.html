@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Periscope Depth — Snackbox</title>
+  <script>
+    (function(){var t=localStorage.getItem('snackbox-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../../shared/style.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a href="../../" class="nav__back"><span aria-hidden="true">&larr;</span> Home</a>
+    <h1 class="nav__title">Periscope Depth</h1>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">&#9790;</button>
+  </header>
+
+  <main class="stage" id="stage">
+    <canvas id="view" role="img" aria-label="Periscope view of ships crossing the horizon. Tap ahead of a ship to fire a torpedo."></canvas>
+
+    <div class="hud top">
+      <div class="inst">
+        <span class="lbl">Torpedoes</span>
+        <div class="pips" id="pips" aria-hidden="true"></div>
+      </div>
+      <div class="inst right" aria-live="polite">
+        <span class="lbl">Tonnage sunk</span>
+        <span class="num" id="tons">0</span>
+        <span class="streak" id="streak"></span>
+      </div>
+    </div>
+
+    <div class="hud bottom">
+      <div class="inst">
+        <span class="lbl">Best patrol</span>
+        <span class="num sm" id="best">0</span>
+      </div>
+      <button id="snd" type="button" aria-pressed="true">Sound on</button>
+    </div>
+
+    <div class="panel" id="panel">
+      <section id="intro">
+        <p class="eyebrow">North Atlantic, first light</p>
+        <p class="body">Ships cross the horizon. Torpedoes run slow, so tap where a ship will be.</p>
+      </section>
+      <section id="report" hidden>
+        <p class="eyebrow" id="rEyebrow">Patrol report</p>
+        <p class="big" id="rTons">0</p>
+        <p class="unit">tons sunk</p>
+        <p class="rating" id="rRating"></p>
+        <dl class="stats">
+          <div><dt>Ships</dt><dd id="rShips">0</dd></div>
+          <div><dt>Hits</dt><dd id="rHits">0/0</dd></div>
+          <div><dt>Best run</dt><dd id="rRun">0</dd></div>
+        </dl>
+      </section>
+      <button id="go" type="button">Begin patrol</button>
+      <p class="fine" id="fine">Ten torpedoes. Three hits in a row earns one back.</p>
+    </div>
+  </main>
+
+  <script src="../../shared/theme.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
