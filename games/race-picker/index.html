@@ -7,6 +7,9 @@
   <script>
     (function(){var t=localStorage.getItem('snackbox-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)})();
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&family=Tilt+Neon&display=swap">
   <link rel="stylesheet" href="../../shared/style.css">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -17,38 +20,61 @@
     <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">&#9790;</button>
   </header>
 
-  <div class="app-container">
-    <!-- Start Screen -->
-    <div id="start-screen">
-      <p class="instructions">Three emoji racers compete in a dash to the finish line.<br>Pick the winner before the race ends — the sooner you pick, the more points you earn!<br>5 rounds. Choose wisely.</p>
-      <button id="start-btn">Start</button>
+  <main class="stage" id="stage">
+    <canvas id="view" role="img" aria-label="Three glowing raindrops race down a window at night: pink on the left, amber in the middle, blue on the right."></canvas>
+
+    <div class="lanes" id="lanes">
+      <button type="button" aria-label="Call Pink"><span class="tag" aria-hidden="true">1</span><span class="paid" aria-hidden="true"></span></button>
+      <button type="button" aria-label="Call Amber"><span class="tag" aria-hidden="true">2</span><span class="paid" aria-hidden="true"></span></button>
+      <button type="button" aria-label="Call Blue"><span class="tag" aria-hidden="true">3</span><span class="paid" aria-hidden="true"></span></button>
     </div>
 
-    <!-- Game Screen -->
-    <div id="game-screen" class="hidden">
-      <div class="stats-row">
-        <div class="stat-box">
-          <span class="stat-label">Score</span>
-          <span id="score-display" class="stat-value">0</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-label">Round</span>
-          <span id="round-display" class="stat-value">1/5</span>
-        </div>
+    <div class="hud" id="hud">
+      <div class="score">
+        <span>Score</span>
+        <span class="num" id="score">0</span>
       </div>
-      <canvas id="game-canvas" width="900" height="400"></canvas>
+      <div class="call" id="call">
+        <p id="cCalled"></p>
+        <p id="cStreak"></p>
+        <p id="cPays"></p>
+      </div>
+      <div class="now">
+        <span id="street">Street 1 of 8</span>
+        <span class="worth"><b id="worth">100</b> <span id="worthNote">if you call now</span></span>
+      </div>
     </div>
 
-    <!-- Game Over Screen -->
-    <div id="gameover-screen" class="hidden">
-      <h2 class="gameover-title">Game Over</h2>
-      <div class="final-score-display">
-        <span class="final-score-label">Final Score</span>
-        <span id="final-score" class="final-score-value">0</span>
-      </div>
-      <button id="play-again-btn">Play Again</button>
+    <div class="map" id="map" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <div class="verdict" id="verdict" role="status"><b id="vBig"></b><span id="vSmall"></span></div>
+
+    <div class="foot">
+      <span>Best <b id="best">0</b></span>
+      <button id="snd" type="button" aria-pressed="true">Sound on</button>
     </div>
-  </div>
+
+    <div class="panel" id="panel">
+      <section id="intro">
+        <p class="lead">Three drops race down the window. Call the winner.</p>
+        <p class="body">Water in a drop’s path makes it bigger and faster. The sooner you call, the more it pays, and your first call is final.</p>
+        <p class="keys">Tap a drop, or press 1, 2 or 3.</p>
+      </section>
+      <section id="paused" hidden>
+        <p class="lead">Paused</p>
+      </section>
+      <section id="report" hidden>
+        <p class="record" id="rRecord" hidden>New best</p>
+        <p class="big" id="rScore">0</p>
+        <dl class="stats">
+          <div><dt>Right calls</dt><dd id="rRight">0 of 8</dd></div>
+          <div><dt>Best call</dt><dd id="rCall">0</dd></div>
+          <div><dt>Longest run</dt><dd id="rRun">0</dd></div>
+        </dl>
+      </section>
+      <button id="go" type="button">Start</button>
+    </div>
+  </main>
 
   <script src="../../shared/theme.js"></script>
   <script src="script.js"></script>
