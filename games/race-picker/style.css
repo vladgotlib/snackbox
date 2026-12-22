@@ -78,7 +78,7 @@ body {
 }
 
 /* ---------- instruments ---------- */
-.hud, .foot, .map, .verdict { position: absolute; pointer-events: none; text-shadow: 0 1px 8px #000; }
+.hud, .foot, .verdict { position: absolute; pointer-events: none; text-shadow: 0 1px 8px #000; }
 .hud {
   inset: 0 0 auto 0;
   padding: 30px 36px;
@@ -99,22 +99,8 @@ body {
 .worth b { font: 400 44px/1 var(--f-num); margin-top: 6px; text-shadow: 0 0 18px rgba(255, 255, 255, .35); }
 .call i { font-style: normal; color: var(--c); }
 
-/* the whole window, so you can see how far is left */
-.map {
-  right: 84px; top: 178px; bottom: 60px; width: 4px; border-radius: 2px;
-  background: rgba(255, 255, 255, .22);
-}
-.map::after { content: ""; position: absolute; left: -20px; right: -20px; bottom: -2px; height: 4px; border-radius: 2px; background: #fff; }
-.map i {
-  position: absolute; left: 50%; top: 0;
-  width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%;
-  background: var(--c); box-shadow: 0 0 14px var(--c);
-  will-change: transform;
-}
-.map i.called { outline: 2px solid #fff; outline-offset: 5px; z-index: 1; }
-
 .verdict {
-  left: var(--mid, 50%); top: 80%; bottom: 0;
+  left: var(--mid, 50%); top: var(--sill, 83%); bottom: 0;
   width: max-content; max-width: calc(100% - 32px);
   padding-bottom: 34px;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
@@ -154,10 +140,6 @@ body {
 .compact .worth b { font-size: 28px; margin: 0; }
 .compact #cStreak { display: none; }
 .compact.called .now, .compact:not(.called) .call { visibility: hidden; }
-.compact .map { right: 13.5px; top: 132px; bottom: 28px; width: 3px; }
-.compact .map::after { left: -8px; right: -8px; height: 3px; }
-.compact .map i { width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; }
-.compact .map i.called { outline-offset: 2.5px; }
 .compact .verdict span { font-size: min(15px, 4.1vw); }
 .compact .foot { left: 18px; bottom: 2px; gap: 18px; font-size: 13px; }
 
@@ -167,7 +149,6 @@ body {
   .stage:not(.compact) .hud { padding: 12px 20px; }
   .stage:not(.compact) .num { font-size: 40px; margin: 2px 0 6px; }
   .stage:not(.compact) .worth b { font-size: 28px; margin-top: 2px; }
-  .stage:not(.compact) .map { right: 44px; top: 96px; bottom: 26px; }
   .stage:not(.compact) .foot { left: 20px; bottom: 0; font-size: 12px; }
   .verdict { flex-direction: row; gap: 14px; padding-bottom: 6px; }
   .verdict b, .verdict.won b { font-size: 28px; }
