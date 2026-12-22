@@ -92,20 +92,35 @@
       const swing = push * SWING * g.pace / (SWING * g.pace + Math.abs(push));
       // never slower than the paddle behind it, or the paddle would run the puck over
       const out = Math.max(MIN_KICK * g.pace, push * 1.03, inward, swing + PAD_BOUNCE * (swing - inward));
+      const wall = Math.sign(p.x), away = -p.vx * wall;
       p.vx += (out - inward) * nx; p.vz += (out - inward) * nz;
+      // A mouse moves in jumps, so the paddle often catches the puck again within one swing. By a wall, that push
+      // goes along the rail. It must not cancel the bounce the puck just got off it.
+      const beside = Math.abs(m.x) + gap > HALF_W - PUCK_R && Math.abs(nz) > 0.2;
+      if (g.sinceHit <= 0.08 && beside && away > 0 && -p.vx * wall < away) {
+        p.vx = -away * wall;
+        p.vz = clamp((out - p.vx * nx) / nz, -PAD_SPEED * 1.3, PAD_SPEED * 1.3);
+      }
       g.rails = 0;
       if (g.sinceHit > 0.08) events.push({ type: 'hit', x: p.x - nx * PUCK_R, z: p.z - nz * PUCK_R, speed: Math.min(out / g.pace, CRUISE) });
       g.sinceHit = 0;
     }
 
-    // Pinned between paddle and rail: let the puck squirt out along the rail instead of overlapping.
+    // Squeezed between paddle and rail: the puck slips out along the rail, and the rail throws it back off the wall.
     const side = HALF_W - PUCK_R;
     if (Math.abs(p.x) > side) {
-      p.x = Math.sign(p.x) * side;
-      const slip = Math.sqrt(Math.max(0, gap * gap - (p.x - m.x) ** 2)), way = nz >= 0 ? 1 : -1;
-      p.z = m.z + way * slip;
-      p.vx = 0;
-      if (p.vz * way < MIN_KICK * g.pace) p.vz = MIN_KICK * g.pace * way;
+      const wall = Math.sign(p.x), way = nz >= 0 ? 1 : -1, top = CRUISE * g.pace;
+      p.x = wall * side;
+      const ax = (p.x - m.x) * wall / gap, az = Math.sqrt(Math.max(0.04, 1 - ax * ax));   // paddle to puck: into the wall, along it
+      p.z = m.z + way * az * gap;
+      const kick = p.vx * wall > 0 ? p.vx * wall * RAIL_BOUNCE : -p.vx * wall;            // speed back off the wall
+      // It must outrun the paddle in this one hit, since a second touch would shove it back into the wall. That can
+      // leave it over top speed, so lean its path outward enough that the kick is still there once it has slowed.
+      const chase = Math.max(0, m.vx * wall * ax + m.vz * way * az) * 1.03;
+      const aim = Math.min(kick, top * 0.6), lean = Math.min(aim / Math.sqrt(top * top - aim * aim), az / ax / 2);
+      const along = Math.max(p.vz * way, MIN_KICK * g.pace, Math.min(PAD_SPEED * 1.3, Math.max((chase + kick * ax) / az, chase / (az - lean * ax))));
+      p.vz = way * along;
+      p.vx = -wall * (Math.hypot(kick, along) > top ? Math.max(kick, lean * along) : kick);
     }
   }
 
