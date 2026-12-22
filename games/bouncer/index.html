@@ -7,6 +7,9 @@
   <script>
     (function(){var t=localStorage.getItem('snackbox-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)})();
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@500;600&family=Unbounded:wght@700;800&display=swap">
   <link rel="stylesheet" href="../../shared/style.css">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -17,38 +20,57 @@
     <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">&#9790;</button>
   </header>
 
-  <div class="app-container">
-    <!-- Start Screen -->
-    <div id="start-screen">
-      <p class="instructions">Control your paddle with the mouse to bounce the falling puck.<br>Collect stars for points. Don't let the puck fall!</p>
-      <button id="start-btn">Start</button>
+  <main class="stage" id="stage">
+    <div class="scene" id="scene">
+      <canvas id="view" role="img" aria-label="A tilted air hockey table. Move the paddle to knock the puck into the lit stars."></canvas>
+      <canvas id="fx" aria-hidden="true"></canvas>
+      <canvas id="pieces" aria-hidden="true"></canvas>
     </div>
 
-    <!-- Game Screen -->
-    <div id="game-screen" class="hidden">
-      <div class="stats-row">
-        <div class="stat-box">
-          <span class="stat-label">Score</span>
-          <span id="score-display" class="stat-value">0</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-label">Lives</span>
-          <span id="lives-display" class="stat-value">&#9679;&#9679;&#9679;&#9679;&#9679;</span>
-        </div>
+    <div class="hud top" id="top">
+      <div class="score">
+        <span class="lbl">Score</span>
+        <span class="num" id="score">0</span>
+        <span class="pucks" id="pucks" role="img"></span>
       </div>
-      <canvas id="game-canvas" width="700" height="800"></canvas>
+      <dl class="shot" aria-label="How the last star was scored">
+        <div><dt>Star</dt><dd id="sStar"></dd></div>
+        <div><dt id="sRailName">Off a rail</dt><dd id="sRail"></dd></div>
+        <div><dt id="sFastName">Hit hard</dt><dd id="sFast"></dd></div>
+        <div class="total"><dt>Last shot</dt><dd id="sTotal"></dd></div>
+      </dl>
+      <div class="tilt">
+        <span class="lbl">Table tilt</span>
+        <span class="deg" id="tilt">3.0°</span>
+        <span class="level" aria-hidden="true"><i id="bubble"></i></span>
+      </div>
     </div>
 
-    <!-- Game Over Screen -->
-    <div id="gameover-screen" class="hidden">
-      <h2 class="gameover-title">Game Over</h2>
-      <div class="final-score-display">
-        <span class="final-score-label">Final Score</span>
-        <span id="final-score" class="final-score-value">0</span>
-      </div>
-      <button id="play-again-btn">Play Again</button>
+    <div class="hud bottom">
+      <span class="best"><span class="lbl">Best</span> <b id="best">0</b></span>
+      <button id="snd" type="button" aria-pressed="true">Sound on</button>
     </div>
-  </div>
+
+    <div class="panel" id="panel">
+      <section id="intro">
+        <p class="lead">Knock the puck into the stars. Don’t let it slide off the front.</p>
+        <p class="body">Off a rail first pays double. A hard hit pays half again. Clear all six stars and the table tilts further.</p>
+      </section>
+      <section id="paused" hidden>
+        <p class="lead">Paused</p>
+      </section>
+      <section id="report" hidden>
+        <p class="record" id="rRecord" hidden>New best</p>
+        <p class="big" id="rScore">0</p>
+        <dl class="stats">
+          <div><dt>Stars</dt><dd id="rStars">0</dd></div>
+          <div><dt>Best shot</dt><dd id="rShot">0</dd></div>
+          <div><dt>Steepest</dt><dd id="rTilt">3.0°</dd></div>
+        </dl>
+      </section>
+      <button id="go" type="button">Start</button>
+    </div>
+  </main>
 
   <script src="../../shared/theme.js"></script>
   <script src="script.js"></script>
