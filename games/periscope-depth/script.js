@@ -32,9 +32,16 @@
     { id: 'cruiser',   name: 'Cruiser',   tons: 10000, len: 35, v: [20, 26] }
   ];
   const RATINGS = [
-    [180000, 'Ace of the deep'], [90000, 'Wolf of the convoy lanes'], [40000, 'Hunter'],
-    [15000, 'A nuisance to shipping'], [1, 'Barely a ripple'], [0, 'Empty tubes, empty sea']
+    [270000, 'Ace of the deep'], [135000, 'Wolf of the convoy lanes'], [60000, 'Hunter'],
+    [22500, 'A nuisance to shipping'], [1, 'Barely a ripple'], [0, 'Empty tubes, empty sea']
   ];
+
+  // Scoring: (ship's tons + range + speed + center bonuses) × shot value × run
+  const BONUS = 50;                     // the most any one bonus adds, as a percent of the ship's tons
+  const V_SLOW = 8.5, V_FAST = 40;      // ship speeds that earn none and all of the speed bonus
+  const HOLD_FREE = 3, HOLD_SLIDE = 12; // seconds a held shot keeps full value, then seconds it takes to bottom out
+  const VALUE_MIN = 50;                 // percent a shot is still worth after that
+  const MAX_RUN = 5;                    // the streak multiplier stops here
 
   const BEST_KEY = 'periscope-depth-best', SOUND_KEY = 'periscope-depth-sound';
 
@@ -53,6 +60,7 @@
   let best = Number(load(BEST_KEY)) || 0;
   let soundOn = load(SOUND_KEY) !== '0';
   let ships = [], torps = [], fx = [], pops = [], marks = [];
+  let held = 0;                         // seconds since the last shot with a ship in view
   let reload = 0, spawnT = 0, endT = null, shake = 0, flash = 0, overAt = 0;
   let aimAng = 0, aimVisible = false, bearing = 45;
   const waves = Array.from({ length: 60 }, () => {
@@ -115,10 +123,12 @@
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     const sideRoom = (W - H) >= 340;
-    R = sideRoom ? H / 2 - 14 : Math.min(W / 2 - 10, H / 2 - 72);
-    R = Math.max(R, 80);
-    cx = W / 2; cy = H / 2;
+    stage.classList.toggle('compact', !sideRoom);              // no side room: the score calculation becomes a strip above the view
+    const top = sideRoom ? 14 : $('top').offsetHeight, foot = sideRoom ? 14 : 44;
+    R = Math.max(80, Math.min(sideRoom ? Infinity : W / 2 - 10, (H - top - foot) / 2));
+    cx = W / 2; cy = Math.max(H / 2, top + R);
     document.documentElement.style.setProperty('--r', `${R.toFixed(1)}px`);
+    document.documentElement.style.setProperty('--cy', `${cy.toFixed(1)}px`);
     geo();
   }
   function geo() {
@@ -174,14 +184,29 @@
     }
   };
 
+  // ---------- scoring ----------
+  // Every factor is a whole percent, so the figures on screen multiply out to exactly the points awarded.
+  const bonus = share => Math.round(BONUS * clamp(share, 0, 1));
+  const shotValue = () => Math.round(100 - (100 - VALUE_MIN) * clamp((held - HOLD_FREE) / HOLD_SLIDE, 0, 1));
+  function scoreHit(s, value, run) {
+    const { tons } = s.type, near = LANES[0], far = LANES.at(-1);
+    const range = bonus((s.Z - near) / (far - near));
+    const speed = bonus((s.v - V_SLOW) / (V_FAST - V_SLOW));
+    const center = bonus(1 - 2 * Math.abs(s.hit));
+    return { range, speed, center, total: Math.round(tons * (100 + range + speed + center) * value * run / 10000) };
+  }
+
   // ---------- game flow ----------
-  function hit(s, tx) {
+  function hit(s, tx, value) {
     s.state = 'sinking'; s.t = 0; s.hit = clamp((tx - s.X) / s.type.len, -0.5, 0.5);
     hits++; sunk++; streak++; bestStreak = Math.max(bestStreak, streak);
-    const mult = Math.min(streak, 5), gain = s.type.tons * mult;
-    score += gain;
+    const { name, tons } = s.type, mult = Math.min(streak, MAX_RUN);
+    const { range, speed, center, total } = scoreHit(s, value, mult);
+    score += total;
+    showCalc(name, [fmt(tons), ...[range, speed, center].map(b => `+${fmt(tons * b / 100)}`), `×${value}%`, `×${mult}`, `=${fmt(total)}`]);
+    const note = [range >= 30 && 'Long range', speed >= 30 && 'Fast', center >= 40 && 'Dead center'].filter(Boolean).join(' · ');
     fx.push({ X: tx, Z: s.Z, len: s.type.len, t: 0 });
-    pops.push({ X: tx, Y: s.type.len * 0.42, Z: s.Z, text: `+${fmt(gain)}`, sub: mult > 1 ? `${s.type.name}  ×${mult}` : s.type.name, col: COL.ship, t: 0, dur: 1.9 });
+    pops.push({ X: tx, Y: s.type.len * 0.42, Z: s.Z, text: `+${fmt(total)}`, sub: mult > 1 ? `${name}  ×${mult}` : name, note, col: COL.ship, t: 0, dur: 1.9 });
     if (streak % 3 === 0 && torpedoes < MAXT) {
       torpedoes++;
       pops.push({ X: 0, Y: 0, Z: 58, text: '+1 torpedo', sub: '', col: COL.wake, t: -0.35, dur: 1.8 });
@@ -198,7 +223,8 @@
   function fire(ang) {
     if (state !== 'playing' || torpedoes <= 0 || reload > 0) return false;
     torpedoes--; shots++; reload = 0.4;
-    torps.push({ ux: Math.sin(ang), uz: Math.cos(ang), s: 0, spin: rnd(0, TAU) });   // s: distance run from the bow
+    torps.push({ ux: Math.sin(ang), uz: Math.cos(ang), s: 0, spin: rnd(0, TAU), value: shotValue() });   // s: distance run from the bow
+    held = 0;
     sfx.launch(); hud();
     return true;
   }
@@ -211,12 +237,12 @@
   }
   function start() {
     score = 0; shown = 0; torpedoes = MAXT; sunk = 0; streak = 0; bestStreak = 0; shots = 0; hits = 0;
-    torps = []; pops = []; marks = []; endT = null; reload = 0.25;
+    torps = []; pops = []; marks = []; endT = null; reload = 0.25; held = 0;
     bearing = (Math.random() * 72 | 0) * 5;
     state = 'playing';
     $('panel').hidden = true;
     $('tons').textContent = '0';
-    sfx.ping(); hud();
+    showRules(); sfx.ping(); hud();
   }
   function finish() {
     state = 'over'; overAt = performance.now();
@@ -240,9 +266,28 @@
   const pipEls = [];
   for (let i = 0; i < MAXT; i++) { const el = document.createElement('i'); $('pips').append(el); pipEls.push(el); }
   function flashPip(i) { const el = pipEls[i]; if (!el) return; el.classList.add('new'); setTimeout(() => el.classList.remove('new'), 700); }
+  const calcEls = ['cShip', 'cRange', 'cSpeed', 'cCenter', 'cValue', 'cRun', 'cTotal'].map($);
+  function showCalc(name, figures) {
+    $('cName').textContent = name;
+    calcEls.forEach((el, i) => { el.textContent = figures[i]; });
+  }
+  // until the first hit there is nothing to add up, so show what each part can be worth
+  function showRules() {
+    const upTo = `+0–${BONUS}%`, [lo, hi] = [TYPES[0], TYPES.at(-1)].map(t => `${t.tons / 1000}k`);
+    showCalc('Ship', [`${lo}–${hi}`, upTo, upTo, upTo, `×100–${VALUE_MIN}%`, `×1–${MAX_RUN}`, '–']);
+  }
+  let valueShown = null;
+  function showValue() {
+    const v = shotValue();
+    if (v === valueShown) return;
+    valueShown = v;
+    $('value').textContent = `${v}%`;
+    $('valueBar').style.transform = `scaleX(${v / 100})`;
+    $('valueBar').classList.toggle('late', v < 100);
+  }
   function hud() {
     pipEls.forEach((el, i) => el.classList.toggle('on', i < torpedoes));
-    $('streak').textContent = streak >= 2 ? `×${Math.min(streak, 5)} run` : '';
+    $('streak').textContent = streak >= 2 ? `×${Math.min(streak, MAX_RUN)} run` : '';
     $('best').textContent = fmt(Math.max(best, 0));
     $('snd').textContent = soundOn ? 'Sound on' : 'Sound off';
     $('snd').setAttribute('aria-pressed', String(soundOn));
@@ -261,6 +306,10 @@
     spawnT -= dt;
     if (afloat < want && spawnT <= 0) { spawn(); spawnT = rnd(1.5, 3.5); }
 
+    // a held shot loses value, but only while there is a torpedo to fire and something to fire it at
+    if (state === 'playing' && torpedoes > 0 && ships.some(s => s.state === 'afloat' && Math.abs(s.X) < s.Z / FR)) held += dt;
+    showValue();
+
     reload -= dt;
     for (const t of torps) {
       const z0 = BOW_Z + t.s * t.uz;
@@ -269,7 +318,7 @@
       for (const s of ships) {
         if (s.state !== 'afloat' || s.Z <= z0 || s.Z > z1) continue;       // the nose crossed this ship's range this frame
         const tx = (s.Z - BOW_Z) / t.uz * t.ux;
-        if (Math.abs(tx - s.X) <= s.type.len / 2) { hit(s, tx); t.dead = true; break; }
+        if (Math.abs(tx - s.X) <= s.type.len / 2) { hit(s, tx, t.value); t.dead = true; break; }
       }
       if (!t.dead && (z1 >= Z_END || Math.abs(t.s * t.ux) > 1.35 * z1 / FR)) { t.dead = true; miss(t); }
     }
@@ -416,16 +465,24 @@
   }
   function drawPop(p) {
     if (p.t < 0) return;
-    const k = p.t / p.dur, q = proj(p.X, p.Y, p.Z), x = q[0], y = q[1] - k * R * 0.1;
-    const big = Math.max(13, R * (p.soft ? 0.062 : 0.095));
+    const k = p.t / p.dur, q = proj(p.X, p.Y, p.Z), rise = k * R * 0.1;
+    const big = Math.max(13, R * (p.soft ? 0.062 : 0.095)), small = Math.max(8, R * 0.042);
+    let x = q[0], y = q[1] - rise;
+    if (p.note) {                                                            // sits under the points: keep it clear of the reticle and the rim
+      ctx.font = `500 ${small}px ${F_LBL}`;
+      y = Math.min(q[1], G.yH - small * 1.9) - rise;
+      const room = Math.max(0, Math.sqrt(Math.max(0, R * R - (y - cy) ** 2)) - R * 0.1 - ctx.measureText(p.note.toUpperCase()).width / 2);
+      x = clamp(x, cx - room, cx + room);
+    }
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     ctx.globalAlpha = (p.soft ? 0.7 : 1) * Math.min(1, (1 - k) * 2.5);
     ctx.font = `700 ${big}px ${F_NUM}`;
     ctx.fillStyle = p.col; ctx.fillText(p.text, x, y);
     if (p.sub) {
-      ctx.font = `500 ${Math.max(8, R * 0.042)}px ${F_LBL}`;
+      ctx.font = `500 ${small}px ${F_LBL}`;
       ctx.fillText(p.sub.toUpperCase(), x, y - big * 0.95);
     }
+    if (p.note) ctx.fillText(p.note.toUpperCase(), x, y + small * 1.5);
     ctx.globalAlpha = 1;
   }
   function drawReticle() {
@@ -566,12 +623,13 @@
     else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) fire(aimAng); }
   });
   window.addEventListener('resize', resize);
-  new ResizeObserver(resize).observe(stage);
+  const sizes = new ResizeObserver(resize);
+  sizes.observe(stage); sizes.observe($('top'));
 
   // ---------- boot ----------
   resize();
   spawn(-0.3); spawn(0.42);
-  hud();
+  showRules(); hud();
   last = performance.now();
   requestAnimationFrame(frame);
 })();

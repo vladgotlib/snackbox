@@ -23,16 +23,27 @@
   <main class="stage" id="stage">
     <canvas id="view" role="img" aria-label="Periscope view of ships crossing the horizon. Tap ahead of a ship to fire a torpedo."></canvas>
 
-    <div class="hud top">
+    <div class="hud top" id="top">
       <div class="inst">
         <span class="lbl">Torpedoes</span>
         <div class="pips" id="pips" aria-hidden="true"></div>
+        <div class="gauge" aria-hidden="true"><i id="valueBar"></i></div>
+        <span class="lbl">Shot value <b id="value">100%</b></span>
       </div>
       <div class="inst right" aria-live="polite">
         <span class="lbl">Tonnage sunk</span>
         <span class="num" id="tons">0</span>
         <span class="streak" id="streak"></span>
       </div>
+      <dl class="calc" aria-label="How the last hit was scored">
+        <div><dt id="cName">Ship</dt><dd id="cShip"></dd></div>
+        <div><dt>Range</dt><dd id="cRange"></dd></div>
+        <div><dt>Speed</dt><dd id="cSpeed"></dd></div>
+        <div><dt>Center</dt><dd id="cCenter"></dd></div>
+        <div><dt>Shot value</dt><dd id="cValue"></dd></div>
+        <div><dt>Run</dt><dd id="cRun"></dd></div>
+        <div class="total"><dt>Last hit</dt><dd id="cTotal"></dd></div>
+      </dl>
     </div>
 
     <div class="hud bottom">
@@ -60,7 +71,7 @@
         </dl>
       </section>
       <button id="go" type="button">Begin patrol</button>
-      <p class="fine" id="fine">Ten torpedoes. Three hits in a row earns one back.</p>
+      <p class="fine" id="fine">Ten torpedoes. Three hits in a row earns one back. Far, fast and dead-center hits pay more. Waiting to shoot pays less.</p>
     </div>
   </main>
 
