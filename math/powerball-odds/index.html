@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Powerball Odds Visualizer — Snackbox</title>
+  <title>Powerball Odds — Snackbox</title>
   <script>
     (function(){var t=localStorage.getItem('snackbox-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)})();
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800;900&display=swap">
   <link rel="stylesheet" href="../../shared/style.css">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -17,36 +20,63 @@
     <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">&#9790;</button>
   </header>
 
-  <div class="visualizer-container">
-    <p class="explanation">The odds of winning the Powerball jackpot are <strong>1 in 292,201,338</strong>. Below are 1,207 squares. Pick 3 — if all 3 match the hidden winning squares, you win. The odds are about the same as winning Powerball.</p>
+  <main class="map" id="map" data-stage="pick">
+    <canvas class="layer" id="photos" aria-hidden="true"></canvas>
+    <canvas class="layer" id="ink" aria-hidden="true"></canvas>
+    <div class="aim" id="aim" tabindex="0" role="application" aria-label="Map of the lower 48 states. Arrow keys move the square, Enter picks it, Escape zooms back out."></div>
+    <div class="cell" id="cell" hidden></div>
+    <p class="tip" id="tip" role="status" hidden></p>
+    <canvas class="loupe" id="loupe" width="132" height="132" hidden aria-hidden="true"></canvas>
 
-    <div class="stats-bar">
-      <div class="stat">
-        <span class="stat__label">Odds</span>
-        <span class="stat__value">~1 in 292 million</span>
-      </div>
-      <div class="stat">
-        <span class="stat__label">Attempts</span>
-        <span class="stat__value" id="attempts">0</span>
-      </div>
-      <div class="stat">
-        <span class="stat__label">Picks</span>
-        <span class="stat__value" id="picks">0 / 3</span>
-      </div>
+    <div class="pin pin--win" id="pin-win" hidden>
+      <svg viewBox="0 0 44 64" aria-hidden="true"><path d="M20.500 34L22 63L23.500 34Z" fill="#30363a"/><circle cx="22" cy="21" r="20" fill="url(#gold)"/><path d="M22 9l3.500 7.600 8.300.9-6.200 5.600 1.700 8.200L22 27.200l-7.300 4.100 1.700-8.200-6.200-5.600 8.300-.9z" fill="#7a4300"/><ellipse cx="15" cy="11" rx="6" ry="3.500" transform="rotate(-35 15 11)" fill="#fff" fill-opacity=".85"/>
+        <defs><radialGradient id="gold" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ffc62b"/><stop offset="1" stop-color="#b56a00"/></radialGradient></defs></svg>
+      <b>Winner</b>
     </div>
-
-    <div class="grid" id="grid"></div>
-
-    <div class="controls">
-      <button id="reset-btn">Reset</button>
+    <div class="pin pin--you" id="pin-you" hidden>
+      <svg viewBox="0 0 44 64" aria-hidden="true"><path d="M20.500 34L22 63L23.500 34Z" fill="#30363a"/><circle cx="22" cy="21" r="20" fill="url(#red)"/><ellipse cx="15" cy="11" rx="6" ry="3.500" transform="rotate(-35 15 11)" fill="#fff" fill-opacity=".85"/>
+        <defs><radialGradient id="red" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff9a8f"/><stop offset=".4" stop-color="#ec1c2e"/><stop offset="1" stop-color="#7d0412"/></radialGradient></defs></svg>
+      <b>You</b>
     </div>
+    <p class="miles" id="miles" hidden></p>
 
-    <p class="result-message" id="result"></p>
+    <aside class="signs" id="signs">
+      <section class="sign lead">
+        <p class="odds"><small>1 in</small> 292,201,338</p>
+        <p class="lead__text">This is the lower 48 states, cut into 292,201,338 city blocks. One of them wins the jackpot. Find it in 3 clicks.</p>
+      </section>
 
-    <p class="footnote">C(1207, 3) = 1207 × 1206 × 1205 / 6 = 292,341,435 — a 99.95% match to real Powerball odds.</p>
-  </div>
+      <p class="plate" id="plate" aria-live="polite"><b id="plate-step"></b><span id="plate-ask"></span></p>
+
+      <section class="sign steps" id="steps">
+        <h2>Blocks to choose from</h2>
+        <ol>
+          <li><span>Lower 48 states</span><b>292,201,338</b></li>
+          <li><span>68-mile square</span><b>456,976</b></li>
+          <li><span>2.6-mile square</span><b>676</b></li>
+          <li><span>Your block</span><b>1</b></li>
+        </ol>
+      </section>
+
+      <section class="sign result" id="result" hidden>
+        <p class="result__miss" id="miss"></p>
+        <p class="result__far" id="far"></p>
+        <div class="shots">
+          <figure><canvas id="shot-you" width="300" height="300" aria-hidden="true"></canvas><figcaption><b>You picked</b><span id="where-you"></span></figcaption></figure>
+          <figure><canvas id="shot-win" width="300" height="300" aria-hidden="true"></canvas><figcaption><b>The winner</b><span id="where-win"></span></figcaption></figure>
+        </div>
+        <p class="result__note" id="note"></p>
+        <p class="result__score" id="score"></p>
+      </section>
+
+      <button type="button" class="go" id="again" aria-describedby="miss far note" hidden>Try again</button>
+      <button type="button" class="back" id="back" hidden>Zoom back out</button>
+    </aside>
+    <p class="credit">Photos: USGS and USDA. Map data: US Census Bureau.</p>
+  </main>
 
   <script src="../../shared/theme.js"></script>
+  <script src="us-data.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
