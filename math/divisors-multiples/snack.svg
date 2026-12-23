@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150">
+  <defs>
+    <linearGradient id="bagshade2"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".12" stop-color="#fff" stop-opacity=".4"/><stop offset=".26" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient>
+    <pattern id="crimp" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="2" height="4" fill="#fff" fill-opacity=".24"/><rect x="2" width="2" height="4" fill="#000" fill-opacity=".14"/></pattern>
+  </defs>
+  <path d="M22 14L24.7 11L27.4 14L30.1 11L32.9 14L35.6 11L38.3 14L41 11L43.7 14L46.4 11L49.1 14L51.9 11L54.6 14L57.3 11L60 14L62.7 11L65.4 14L68.1 11L70.9 14L73.6 11L76.3 14L79 11L81.7 14L84.4 11L87.1 14L89.9 11L92.6 14L95.3 11L98 14V146L95.3 149L92.6 146L89.9 149L87.1 146L84.4 149L81.7 146L79 149L76.3 146L73.6 149L70.9 146L68.1 149L65.4 146L62.7 149L60 146L57.3 149L54.6 146L51.9 149L49.1 146L46.4 149L43.7 146L41 149L38.3 146L35.6 149L32.9 146L30.1 149L27.4 146L24.7 149L22 146Z" fill="#ff8fb4"/>
+  <rect x="22" y="28" width="76" height="106" fill="#ff5c92"/>
+  <circle cx="60" cy="58" r="10" fill="#fff"/>
+  <rect x="34" y="75" width="52" height="13" rx="6.5" fill="#fff"/>
+  <circle cx="60" cy="105" r="10" fill="#fff"/>
+  <path d="M22 14H98V28H22ZM22 134H98V146H22Z" fill="url(#crimp)"/>
+  <rect x="22" y="12" width="76" height="136" fill="url(#bagshade2)"/>
+</svg>

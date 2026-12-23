@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150">
+  <defs>
+    <linearGradient id="bagshade2"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".12" stop-color="#fff" stop-opacity=".4"/><stop offset=".26" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient>
+  </defs>
+  <path d="M20 30L15 148H105L100 30Z" fill="#c79a63"/>
+  <path d="M100 30L84 40L88 148H105Z" fill="#a87c48"/>
+  <path d="M20 30L30 40L27 148H15Z" fill="#d8b07c"/>
+  <path d="M18 12L22 9L27 12L32 9L37 12L42 9L47 12L52 9L57 12L62 9L67 12L72 9L77 12L82 9L87 12L92 9L97 12L102 9V34H18Z" fill="#d2a56d"/>
+  <path d="M18 34H102V39H18Z" fill="#8f6737" fill-opacity=".55"/>
+  <path d="M40 48L46 66M78 46L70 70M34 128L48 118M86 132L74 122" stroke="#8f6737" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="57" cy="92" r="25" fill="#fff6e2"/>
+  <g fill="none" stroke="#e5325a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M48.5 85.5A8.7 8.7 0 1 1 61.5 92.5Q57 95 57 99"/>
+    <path d="M57 108.5V108.6"/>
+  </g>
+  <path d="M20 30L15 148H105L100 30Z" fill="url(#bagshade2)" fill-opacity=".55"/>
+</svg>

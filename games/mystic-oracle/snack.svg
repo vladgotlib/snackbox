@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150">
+  <defs>
+    <clipPath id="canclip"><path d="M22 32V138Q22 148 60 148T98 138V32Z"/></clipPath>
+    <linearGradient id="canshade"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".16" stop-color="#fff" stop-opacity=".05"/><stop offset=".27" stop-color="#fff" stop-opacity=".62"/><stop offset=".38" stop-color="#fff" stop-opacity=".04"/><stop offset=".72" stop-color="#000" stop-opacity=".08"/><stop offset=".9" stop-color="#000" stop-opacity=".34"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
+    <linearGradient id="steel"><stop offset="0" stop-color="#8b979b"/><stop offset=".25" stop-color="#f3f7f8"/><stop offset=".5" stop-color="#b4bfc3"/><stop offset=".75" stop-color="#e4eaec"/><stop offset="1" stop-color="#7f8b8f"/></linearGradient>
+  </defs>
+  <path d="M28 20L22 32V138Q22 148 60 148T98 138V32L92 20Z" fill="#15101f"/>
+  <g clip-path="url(#canclip)">
+    <path d="M60 58C80 58 92 76 97 84C92 92 80 110 60 110S28 92 23 84C28 76 40 58 60 58Z" fill="none" stroke="#e2bd62" stroke-width="3.5"/>
+    <circle cx="60" cy="84" r="16" fill="#e2bd62"/>
+    <circle cx="60" cy="84" r="7" fill="#15101f"/>
+    <path d="M60 50V44" stroke="#e2bd62" stroke-width="3" transform="rotate(-60 60 84)"/>
+    <path d="M60 50V44" stroke="#e2bd62" stroke-width="3" transform="rotate(-30 60 84)"/>
+    <path d="M60 50V44" stroke="#e2bd62" stroke-width="3" transform="rotate(0 60 84)"/>
+    <path d="M60 50V44" stroke="#e2bd62" stroke-width="3" transform="rotate(30 60 84)"/>
+    <path d="M60 50V44" stroke="#e2bd62" stroke-width="3" transform="rotate(60 60 84)"/>
+    <path d="M34 126H86" stroke="#e2bd62" stroke-width="2.5"/>
+  </g>
+  <path d="M28 20L22 32V138Q22 148 60 148T98 138V32L92 20Z" fill="url(#canshade)"/>
+  <path d="M22 32Q22 40 60 40T98 32L92 20H28Z" fill="url(#steel)"/>
+  <ellipse cx="60" cy="20" rx="32" ry="6.5" fill="#e9eef0"/>
+  <ellipse cx="60" cy="20.5" rx="27" ry="4.6" fill="#aab4b8"/>
+  <ellipse cx="60" cy="19.5" rx="9" ry="2.2" fill="#dfe6e8"/>
+</svg>

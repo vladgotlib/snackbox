@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150">
+  <defs>
+    <clipPath id="boxclip"><rect x="8" y="16" width="88" height="132" rx="1"/></clipPath>
+    <linearGradient id="boxshade" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+  </defs>
+  <path d="M96 16L112 10V141L96 148Z" fill="#1c379f"/>
+  <path d="M8 16L25 10H112L96 16Z" fill="#2f56e6"/>
+  <path d="M8 16L25 10H112L96 16Z" fill="#fff" fill-opacity=".45"/>
+  <g clip-path="url(#boxclip)">
+    <rect x="8" y="16" width="88" height="132" fill="#2f56e6"/>
+    <rect x="18" y="32" width="32" height="42" rx="4" fill="#fff"/>
+    <path d="M25 45l3.5 5h11l3.5-5v13a9 9 0 0 1-18 0z" fill="#ff7a3d"/>
+    <circle cx="30.5" cy="56" r="1.6" fill="#22180f"/>
+    <circle cx="37.5" cy="56" r="1.6" fill="#22180f"/>
+    <rect x="54" y="32" width="32" height="42" rx="4" fill="#173299"/>
+    <rect x="58" y="36" width="24" height="34" rx="2" fill="none" stroke="#7f9cff" stroke-width="1.5"/>
+    <path d="M70 46l6 7-6 7-6-7z" fill="#7f9cff"/>
+    <rect x="18" y="82" width="32" height="42" rx="4" fill="#173299"/>
+    <rect x="22" y="86" width="24" height="34" rx="2" fill="none" stroke="#7f9cff" stroke-width="1.5"/>
+    <path d="M34 96l6 7-6 7-6-7z" fill="#7f9cff"/>
+    <rect x="54" y="82" width="32" height="42" rx="4" fill="#fff"/>
+    <path d="M61 95l3.5 5h11l3.5-5v13a9 9 0 0 1-18 0z" fill="#ff7a3d"/>
+    <circle cx="66.5" cy="106" r="1.6" fill="#22180f"/>
+    <circle cx="73.5" cy="106" r="1.6" fill="#22180f"/>
+    <rect x="8" y="16" width="88" height="132" fill="url(#boxshade)"/>
+  </g>
+</svg>

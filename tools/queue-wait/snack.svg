@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150">
+  <defs>
+    <clipPath id="canclip"><path d="M22 32V138Q22 148 60 148T98 138V32Z"/></clipPath>
+    <linearGradient id="canshade"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".16" stop-color="#fff" stop-opacity=".05"/><stop offset=".27" stop-color="#fff" stop-opacity=".62"/><stop offset=".38" stop-color="#fff" stop-opacity=".04"/><stop offset=".72" stop-color="#000" stop-opacity=".08"/><stop offset=".9" stop-color="#000" stop-opacity=".34"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
+    <linearGradient id="steel"><stop offset="0" stop-color="#8b979b"/><stop offset=".25" stop-color="#f3f7f8"/><stop offset=".5" stop-color="#b4bfc3"/><stop offset=".75" stop-color="#e4eaec"/><stop offset="1" stop-color="#7f8b8f"/></linearGradient>
+  </defs>
+  <path d="M28 20L22 32V138Q22 148 60 148T98 138V32L92 20Z" fill="#e5372a"/>
+  <g clip-path="url(#canclip)">
+    <rect x="18" y="60" width="84" height="56" fill="#fbf3dc"/>
+    <g transform="translate(60 75) scale(1.444)" fill="none" stroke="#16181c" stroke-width="5.26" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M8 0L0 12.5H12.5M9.3 7V18" transform="translate(-15.33 0)"/>
+      <path d="M0 4.8A5.2 5 0 0 1 10.4 4.8C10.4 10 0 12 0 18H10.5" transform="translate(4.83 0)"/>
+    </g>
+    <path d="M18 126H102" stroke="#fbf3dc" stroke-width="4"/>
+  </g>
+  <path d="M28 20L22 32V138Q22 148 60 148T98 138V32L92 20Z" fill="url(#canshade)"/>
+  <path d="M22 32Q22 40 60 40T98 32L92 20H28Z" fill="url(#steel)"/>
+  <ellipse cx="60" cy="20" rx="32" ry="6.5" fill="#e9eef0"/>
+  <ellipse cx="60" cy="20.5" rx="27" ry="4.6" fill="#aab4b8"/>
+  <ellipse cx="60" cy="19.5" rx="9" ry="2.2" fill="#dfe6e8"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150">
+  <defs>
+    <linearGradient id="bagshade2"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".12" stop-color="#fff" stop-opacity=".4"/><stop offset=".26" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient>
+    <linearGradient id="steel"><stop offset="0" stop-color="#8b979b"/><stop offset=".25" stop-color="#f3f7f8"/><stop offset=".5" stop-color="#b4bfc3"/><stop offset=".75" stop-color="#e4eaec"/><stop offset="1" stop-color="#7f8b8f"/></linearGradient>
+    <pattern id="crimp" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="2" height="4" fill="#fff" fill-opacity=".24"/><rect x="2" width="2" height="4" fill="#000" fill-opacity=".14"/></pattern>
+  </defs>
+  <path d="M28 9L30.3 6L32.6 9L34.9 6L37.1 9L39.4 6L41.7 9L44 6L46.3 9L48.6 6L50.9 9L53.1 6L55.4 9L57.7 6L60 9L62.3 6L64.6 9L66.9 6L69.1 9L71.4 6L73.7 9L76 6L78.3 9L80.6 6L82.9 9L85.1 6L87.4 9L89.7 6L92 9V54H28Z" fill="#c8d0d4"/>
+  <path d="M28 9H92V54H28Z" fill="url(#steel)"/>
+  <path d="M28 9H92V20H28Z" fill="url(#crimp)"/>
+  <g>
+    <rect x="28" y="28" width="64" height="106" fill="#8adccb"/>
+    <rect x="32" y="34" width="17" height="19" rx="2.5" fill="#d9fff6"/>
+    <rect x="51.3" y="34" width="17" height="19" rx="2.5" fill="#d9fff6"/>
+    <rect x="70.6" y="34" width="17" height="19" rx="2.5" fill="#f5123b"/>
+    <rect x="32" y="56" width="17" height="19" rx="2.5" fill="#f5123b"/>
+    <rect x="51.3" y="56" width="17" height="19" rx="2.5" fill="#f5123b"/>
+    <rect x="70.6" y="56" width="17" height="19" rx="2.5" fill="#d9fff6"/>
+    <rect x="32" y="78" width="17" height="19" rx="2.5" fill="#d9fff6"/>
+    <rect x="51.3" y="78" width="17" height="19" rx="2.5" fill="#f5123b"/>
+    <rect x="70.6" y="78" width="17" height="19" rx="2.5" fill="#d9fff6"/>
+    <path d="M28 106H92V134H28Z" fill="#10212b"/>
+    <path d="M40 120H72M66 113l8 7-8 7" fill="none" stroke="#8adccb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M28 134H92V146L89.7 149L87.4 146L85.1 149L82.9 146L80.6 149L78.3 146L76 149L73.7 146L71.4 149L69.1 146L66.9 149L64.6 146L62.3 149L60 146L57.7 149L55.4 146L53.1 149L50.9 146L48.6 149L46.3 146L44 149L41.7 146L39.4 149L37.1 146L34.9 149L32.6 146L30.3 149L28 146Z" fill="#10212b"/>
+  <path d="M28 134H92V146H28Z" fill="url(#crimp)"/>
+  <rect x="28" y="9" width="64" height="137" fill="url(#bagshade2)"/>
+</svg>

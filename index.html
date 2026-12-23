@@ -7,124 +7,188 @@
   <script>
     (function(){var t=localStorage.getItem('snackbox-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)})();
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@700&family=DotGothic16&family=Permanent+Marker&family=Tilt+Neon&display=swap">
   <link rel="stylesheet" href="shared/style.css">
+  <link rel="stylesheet" href="home/style.css">
 </head>
 <body>
-  <header class="nav">
-    <h1 class="nav__title">Snackbox</h1>
+  <div class="street">
+    <div class="backdrop" aria-hidden="true">
+      <i class="bokeh"></i><i class="bokeh"></i><i class="bokeh"></i><i class="bokeh"></i><i class="bokeh"></i>
+      <div class="ground"><i class="glow glow--glass"></i><i class="glow glow--snacks"></i><i class="glow glow--neon"></i></div>
+    </div>
+
     <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">&#9790;</button>
-  </header>
 
-  <div class="container">
-    <section class="section">
-      <h2>Games</h2>
-      <div class="card-grid">
-        <div class="card">
-          <a href="games/memory-game/" title="Match pairs of emoji cards before time runs out!">
-            <span class="card__title">🧠 Memory Game</span>
-          </a>
+    <div class="scene">
+      <header class="wall">
+        <div class="wall__pinned">
+          <h1>Snack<wbr>box</h1>
+          <div class="categories" role="group" aria-label="Highlight a category">
+            <button type="button" data-category="games" aria-pressed="false">Games</button>
+            <button type="button" data-category="math" aria-pressed="false">Math</button>
+            <button type="button" data-category="tools" aria-pressed="false">Tools</button>
+          </div>
+          <!-- Repeats the text of the snack you point at, so screen readers skip it. -->
+          <div class="display" aria-hidden="true">
+            <p class="display__name">Pick a snack</p>
+            <p class="display__desc">They’re all free.</p>
+          </div>
         </div>
-        <div class="card">
-          <a href="games/color-stroop/" title="Stroop test! Type the ink color, not the word. 60-second blitz.">
-            <span class="card__title">🎨 Type the Color</span>
-          </a>
-        </div>
-        <div class="card">
-          <a href="games/bouncer/" title="Keep the puck alive and collect stars!">
-            <span class="card__title">&#127934; Bouncer</span>
-          </a>
-        </div>
-        <div class="card">
-          <a href="games/tower-stacker/" title="Drop blocks to build the tallest tower!">
-            <span class="card__title">&#127959; Tower Stacker</span>
-          </a>
-        </div>
-        <div class="card">
-          <a href="games/race-picker/" title="Three raindrops race down a window. Call the winner early!">
-            <span class="card__title">&#128167; Pick the Winner</span>
-          </a>
-        </div>
-        <div class="card">
-          <a href="games/mystic-oracle/" title="A mystical oracle that reads minds... or does it?">
-            <span class="card__title">&#128302; Mystic Oracle</span>
-          </a>
-        </div>
-        <div class="card">
-          <a href="games/flip-tiles/" title="Sweep over every tile to flip it — 10 levels, lowest time wins!">
-            <span class="card__title">&#127924; Flip Tiles</span>
-          </a>
-        </div>
-        <div class="card">
-          <a href="games/flags/" title="Memorize four flags, then name the one that went missing!">
-            <span class="card__title">🚩 Missing Flag</span>
-          </a>
-        </div>
-        <div class="card">
-          <a href="games/periscope-depth/" title="Lead your torpedoes through the periscope — ten shots, sink all the tonnage you can!">
-            <span class="card__title">🚢 Periscope Depth</span>
-          </a>
-        </div>
-      </div>
-    </section>
+      </header>
 
-    <section class="section">
-      <h2>Tools</h2>
-      <div class="card-grid">
-        <div class="card">
-          <a href="tools/queue-wait/" title="Estimate how long until your number is called.">
-            <span class="card__title">⏳ Queue Wait Estimator</span>
-          </a>
-        </div>
-        <div class="card">
-          <a href="tools/prompt-constraints/" title="See how each constraint shrinks the space of possible LLM outputs.">
-            <span class="card__title">🎯 Prompt Constraints</span>
-          </a>
-        </div>
-        <div class="card">
-          <a href="tools/count-days/" title="Visualize the days until — or since — any date.">
-            <span class="card__title">📆 Count Days</span>
-          </a>
-        </div>
-        <div class="card">
-          <a href="tools/buzz-curve/" title="Log your drinks and see your estimated blood alcohol rise and fall.">
-            <span class="card__title">🍷 Buzz Curve</span>
-          </a>
-        </div>
-        <div class="card">
-          <a href="tools/text-compare/" title="Paste two versions of your writing and see exactly what changed, privately in your browser.">
-            <span class="card__title">📝 Text Compare</span>
-          </a>
-        </div>
-        <div class="card">
-          <a href="tools/not-it-wheel/" title="Spin a fair wheel to pick who's stuck with the chore nobody volunteered for.">
-            <span class="card__title">🎡 Not It Wheel</span>
-          </a>
-        </div>
-      </div>
-    </section>
+      <main class="machine">
+        <div class="glass">
+          <!--
+            To add an app, copy one <li> into its category and change the link, picture,
+            name and description. No snack.svg yet? Use home/paper-bag.svg.
+            script.js fills whatever is left of the last shelf with empty coils.
+          -->
+          <ul class="shelves">
+            <!-- Games -->
+            <li class="slot slot--games">
+              <a href="games/memory-game/">
+                <span class="slot__bay"><img src="games/memory-game/snack.svg" alt="" width="114" height="142"></span>
+                <span class="slot__button">Memory Game</span>
+                <span class="slot__desc">Match the pairs before time runs out.</span>
+              </a>
+            </li>
+            <li class="slot slot--games">
+              <a href="games/color-stroop/">
+                <span class="slot__bay"><img src="games/color-stroop/snack.svg" alt="" width="114" height="142"></span>
+                <span class="slot__button">Type the Color</span>
+                <span class="slot__desc">Type the ink color, not the word.</span>
+              </a>
+            </li>
+            <li class="slot slot--games">
+              <a href="games/bouncer/">
+                <span class="slot__bay"><img src="games/bouncer/snack.svg" alt="" width="114" height="142"></span>
+                <span class="slot__button">Bouncer</span>
+                <span class="slot__desc">Knock the puck into the stars.</span>
+              </a>
+            </li>
+            <li class="slot slot--games">
+              <a href="games/tower-stacker/">
+                <span class="slot__bay"><img src="games/tower-stacker/snack.svg" alt="" width="114" height="142"></span>
+                <span class="slot__button">Tower Stacker</span>
+                <span class="slot__desc">Drop blocks. Build it tall.</span>
+              </a>
+            </li>
+            <li class="slot slot--games">
+              <a href="games/race-picker/">
+                <span class="slot__bay"><img src="games/race-picker/snack.svg" alt="" width="114" height="142"></span>
+                <span class="slot__button">Pick the Winner</span>
+                <span class="slot__desc">Three raindrops race. Call it early.</span>
+              </a>
+            </li>
+            <li class="slot slot--games">
+              <a href="games/mystic-oracle/">
+                <span class="slot__bay"><img src="games/mystic-oracle/snack.svg" alt="" width="114" height="142"></span>
+                <span class="slot__button">Mystic Oracle</span>
+                <span class="slot__desc">It reads minds. Or does it?</span>
+              </a>
+            </li>
+            <li class="slot slot--games">
+              <a href="games/flip-tiles/">
+                <span class="slot__bay"><img src="games/flip-tiles/snack.svg" alt="" width="114" height="142"></span>
+                <span class="slot__button">Flip Tiles</span>
+                <span class="slot__desc">Sweep over every tile to flip it.</span>
+              </a>
+            </li>
+            <li class="slot slot--games">
+              <a href="games/flags/">
+                <span class="slot__bay"><img src="games/flags/snack.svg" alt="" width="114" height="142"></span>
+                <span class="slot__button">Missing Flag</span>
+                <span class="slot__desc">Memorize four flags. Name the one that went missing.</span>
+              </a>
+            </li>
+            <li class="slot slot--games">
+              <a href="games/periscope-depth/">
+                <span class="slot__bay"><img src="games/periscope-depth/snack.svg" alt="" width="114" height="142"></span>
+                <span class="slot__button">Periscope Depth</span>
+                <span class="slot__desc">Ten torpedoes. Sink all the tonnage you can.</span>
+              </a>
+            </li>
 
-    <section class="section">
-      <h2>Math</h2>
-      <div class="card-grid">
-        <div class="card">
-          <a href="math/powerball-odds/" title="See why you'll never win the Powerball jackpot.">
-            <span class="card__title">🎱 Powerball Odds</span>
-          </a>
+            <!-- Math -->
+            <li class="slot slot--math">
+              <a href="math/powerball-odds/">
+                <span class="slot__bay"><img src="math/powerball-odds/snack.svg" alt="" width="114" height="142"></span>
+                <span class="slot__button">Powerball Odds</span>
+                <span class="slot__desc">See why you will never win the jackpot.</span>
+              </a>
+            </li>
+            <li class="slot slot--math">
+              <a href="math/visualizations/">
+                <span class="slot__bay"><img src="math/visualizations/snack.svg" alt="" width="114" height="142"></span>
+                <span class="slot__button">Math Visualizations</span>
+                <span class="slot__desc">Fractals, chaos, random walks and more.</span>
+              </a>
+            </li>
+            <li class="slot slot--math">
+              <a href="math/divisors-multiples/">
+                <span class="slot__bay"><img src="math/divisors-multiples/snack.svg" alt="" width="114" height="142"></span>
+                <span class="slot__button">Divisors &amp; Multiples</span>
+                <span class="slot__desc">Type a number, see what goes into it.</span>
+              </a>
+            </li>
+
+            <!-- Tools -->
+            <li class="slot slot--tools">
+              <a href="tools/queue-wait/">
+                <span class="slot__bay"><img src="tools/queue-wait/snack.svg" alt="" width="114" height="142"></span>
+                <span class="slot__button">Queue Wait Estimator</span>
+                <span class="slot__desc">How long until they call your number.</span>
+              </a>
+            </li>
+            <li class="slot slot--tools">
+              <a href="tools/prompt-constraints/">
+                <span class="slot__bay"><img src="tools/prompt-constraints/snack.svg" alt="" width="114" height="142"></span>
+                <span class="slot__button">Prompt Constraints</span>
+                <span class="slot__desc">Watch each constraint narrow the output.</span>
+              </a>
+            </li>
+            <li class="slot slot--tools">
+              <a href="tools/count-days/">
+                <span class="slot__bay"><img src="tools/count-days/snack.svg" alt="" width="114" height="142"></span>
+                <span class="slot__button">Count Days</span>
+                <span class="slot__desc">The days until, or since, any date.</span>
+              </a>
+            </li>
+            <li class="slot slot--tools">
+              <a href="tools/buzz-curve/">
+                <span class="slot__bay"><img src="tools/buzz-curve/snack.svg" alt="" width="114" height="142"></span>
+                <span class="slot__button">Buzz Curve</span>
+                <span class="slot__desc">Log your drinks, watch the curve.</span>
+              </a>
+            </li>
+            <li class="slot slot--tools">
+              <a href="tools/text-compare/">
+                <span class="slot__bay"><img src="tools/text-compare/snack.svg" alt="" width="114" height="142"></span>
+                <span class="slot__button">Text Compare</span>
+                <span class="slot__desc">Two versions in, every change out.</span>
+              </a>
+            </li>
+            <li class="slot slot--tools">
+              <a href="tools/not-it-wheel/">
+                <span class="slot__bay"><img src="tools/not-it-wheel/snack.svg" alt="" width="114" height="142"></span>
+                <span class="slot__button">Not It Wheel</span>
+                <span class="slot__desc">Spin to see who is stuck with the chore.</span>
+              </a>
+            </li>
+          </ul>
         </div>
-        <div class="card">
-          <a href="math/visualizations/" title="Interactive math visualizations: fractals, chaos, random walks, and more.">
-            <span class="card__title">📐 Math Visualizations</span>
-          </a>
+        <div class="base" aria-hidden="true">
+          <div class="drawer"><div class="drawer__flap"></div></div>
+          <div class="coins"><i class="coins__slot"></i><span class="coins__tape">free!</span></div>
         </div>
-        <div class="card">
-          <a href="math/divisors-multiples/" title="Type a number, get its divisors and its first multiples.">
-            <span class="card__title">➗ Divisors &amp; Multiples</span>
-          </a>
-        </div>
-      </div>
-    </section>
+      </main>
+    </div>
   </div>
 
   <script src="shared/theme.js"></script>
+  <script src="home/script.js"></script>
 </body>
 </html>

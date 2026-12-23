@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150">
+  <defs>
+    <linearGradient id="bagshade2"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".12" stop-color="#fff" stop-opacity=".4"/><stop offset=".26" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient>
+  </defs>
+  <path d="M16 12L17.5 9L19 12L20.5 9L22 12L23.5 9L25 12L26.5 9L28 12L29.5 9L31 12L32.5 9L34 12L35.5 9L37 12L38.5 9L40 12L41.5 9L43 12L44.5 9L46 12L47.5 9L49 12L50.5 9L52 12L53.5 9L55 12L56.5 9L58 12V146L56.5 149L55 146L53.5 149L52 146L50.5 149L49 146L47.5 149L46 146L44.5 149L43 146L41.5 149L40 146L38.5 149L37 146L35.5 149L34 146L32.5 149L31 146L29.5 149L28 146L26.5 149L25 146L23.5 149L22 146L20.5 149L19 146L17.5 149L16 146Z" fill="#c9372c"/>
+  <rect x="16" y="27" width="42" height="106" fill="#f7f4ee"/>
+  <path d="M23 40H51" stroke="#b9b3a8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M23 54H46" stroke="#e4483c" stroke-width="8" stroke-linecap="round"/>
+  <path d="M23 68H50" stroke="#b9b3a8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M23 82H42" stroke="#b9b3a8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M23 96H51" stroke="#e4483c" stroke-width="8" stroke-linecap="round"/>
+  <path d="M23 110H47" stroke="#b9b3a8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M23 122H38" stroke="#b9b3a8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M21 54H50M21 96H54" stroke="#fff" stroke-width="1.8"/>
+  <rect x="16" y="10" width="42" height="138" fill="url(#bagshade2)"/>
+  <path d="M63 12L64.5 9L66 12L67.5 9L69 12L70.5 9L72 12L73.5 9L75 12L76.5 9L78 12L79.5 9L81 12L82.5 9L84 12L85.5 9L87 12L88.5 9L90 12L91.5 9L93 12L94.5 9L96 12L97.5 9L99 12L100.5 9L102 12L103.5 9L105 12V146L103.5 149L102 146L100.5 149L99 146L97.5 149L96 146L94.5 149L93 146L91.5 149L90 146L88.5 149L87 146L85.5 149L84 146L82.5 149L81 146L79.5 149L78 146L76.5 149L75 146L73.5 149L72 146L70.5 149L69 146L67.5 149L66 146L64.5 149L63 146Z" fill="#157a41"/>
+  <rect x="63" y="27" width="42" height="106" fill="#f7f4ee"/>
+  <path d="M70 40H98" stroke="#b9b3a8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M70 54H93" stroke="#1f9d55" stroke-width="8" stroke-linecap="round"/>
+  <path d="M70 68H97" stroke="#b9b3a8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M70 82H89" stroke="#b9b3a8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M70 96H98" stroke="#1f9d55" stroke-width="8" stroke-linecap="round"/>
+  <path d="M70 110H94" stroke="#b9b3a8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M70 122H85" stroke="#b9b3a8" stroke-width="4" stroke-linecap="round"/>
+  <rect x="63" y="10" width="42" height="138" fill="url(#bagshade2)"/>
+</svg>

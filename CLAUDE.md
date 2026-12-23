@@ -15,7 +15,8 @@ Snackbox is a lightweight collection of web games, small tools, and math toys (c
 ## Project Structure
 
 ```
-index.html          — Front page listing all items by category
+index.html          — Front page: a vending machine stocked with every item
+home/               — Front page style.css, script.js, coil art and paper-bag.svg
 games/              — Browser games (each in its own subdirectory)
   game-name/
     index.html
@@ -55,7 +56,8 @@ Hosted on Cloudflare Pages. Push to `main` triggers deploy. Build command: none.
 
 - Each item lives in its own subdirectory under its category (`games/`, `tools/`, `math/`)
 - Every subdirectory has its own `index.html`, `style.css`, and `script.js` — fully self-contained
-- The front page (`index.html`) is a static listing organized into three sections: Games, Tools, Math
+- The front page (`index.html`) is a vending machine. Each item is one `<li class="slot slot--games|math|tools">` with its link, picture, name and one-line description, grouped Games, Math, Tools. `home/script.js` fills the rest of the last shelf with empty coils.
+- Each item has a `snack.svg` in its folder (viewBox `0 0 120 150`, standing on the bottom edge, lettering drawn as paths because SVG images can't load web fonts). Until it has one, the front page can point at `home/paper-bag.svg`.
 - Keep things minimal. No unnecessary dependencies, libraries, or abstractions.
 - Shared styles (nav, layout, typography) go in `shared/style.css`
 - JavaScript follows the "JavaScript Style" section below.

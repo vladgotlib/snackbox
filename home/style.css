@@ -1,0 +1,594 @@
+/* Front page: a vending machine on a street, next to a neon sign.
+   Light theme is daytime with the sign switched off, dark theme is night. */
+
+:root {
+  --street: linear-gradient(#a9dcee, #d8eff3);
+  --street-edge: #a9dcee;
+  --ground: linear-gradient(#b7bfc9, #98a2af);
+  --glow: 0.16;
+  --bokeh: 0;
+  --case: linear-gradient(90deg, #aab1c8 0, #eef1f9 2.2%, #fff 7%, #f4f5fb 92%, #c9cfe0 100%);
+  --case-shadow: 0 26px 26px -8px #36506088;
+  --sign: #e3315c;
+  --sign-shadow: 0 1px 0 #ff9db4, 0 2px 0 #a81c40, 6px 11px 5px #2b5a6a4d;
+  --category: #1c2036;
+  --category-shadow: 3px 5px 3px #2b5a6a40;
+  --toggle: #1c2036;
+  --toggle-bg: #ffffff80;
+
+  --games: #e5325a;
+  --math: #7b4bea;
+  --tools: #0b8390;
+
+  --zoom: 1;
+}
+
+/* Big windows get a bigger machine instead of more sky */
+@media (min-width: 1800px) and (min-height: 1150px) { :root { --zoom: 1.3; } }
+@media (min-width: 2100px) and (min-height: 1350px) { :root { --zoom: 1.5; } }
+
+[data-theme="dark"] {
+  --street:
+    radial-gradient(46% 60% at 84% 34%, #5a1840 0, #5a184000 100%),
+    radial-gradient(60% 70% at 36% 52%, #2b3060 0, #2b306000 100%),
+    linear-gradient(#0c0e22, #14162f);
+  --street-edge: #0c0e22;
+  --ground: linear-gradient(#1a1d3a, #0a0b1a);
+  --glow: 1;
+  --bokeh: 0.42;
+  --case: linear-gradient(90deg, #aab1c8 0, #eef1f9 2.2%, #fff 7%, #f4f5fb 55%, #fbe9f0 92%, #ffc7d6 98.5%, #c78ba2 100%);
+  --case-shadow: 0 0 90px #fff3d72e, 0 26px 30px -6px #04050f;
+  --sign: #fff2f5;
+  --sign-shadow: 0 0 3px #ffb3c5, 0 0 14px #ff2d5e, 0 0 34px #ff2d5e, 0 0 90px #ff2d5ecc, 0 6px 5px #0008;
+  --category: #fff;
+  --category-shadow: 0 0 10px var(--neon), 0 0 24px var(--neon);
+  --toggle: #fff;
+  --toggle-bg: #ffffff14;
+}
+
+body {
+  background: var(--street-edge);
+  font-family: 'Albert Sans', sans-serif;
+}
+
+/* === Street === */
+.street {
+  position: relative;
+  min-height: max(900px, 100vh);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--street);
+}
+
+.bokeh {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(26px);
+  opacity: var(--bokeh);
+}
+
+.bokeh:nth-of-type(1) { left: -5%; top: 14%; width: 130px; height: 130px; background: #c43d6e; }
+.bokeh:nth-of-type(2) { left: 3%; top: 52%; width: 90px; height: 90px; background: #e59a35; }
+.bokeh:nth-of-type(3) { right: 1%; top: 64%; width: 130px; height: 130px; background: #2a86a8; }
+.bokeh:nth-of-type(4) { right: 20%; top: -5%; width: 110px; height: 110px; background: #5a49c8; }
+.bokeh:nth-of-type(5) { left: 70%; top: 74%; width: 70px; height: 70px; background: #e59a35; }
+
+.ground {
+  position: absolute;
+  inset: auto 0 0;
+  height: 94px;
+  zoom: var(--zoom);
+  overflow: hidden;
+  background: var(--ground);
+}
+
+/* Light from the machine and the sign on the wet pavement */
+.glow {
+  position: absolute;
+  top: 10px;
+  height: 64px;
+  filter: blur(20px);
+  opacity: var(--glow);
+}
+
+.glow--glass {
+  left: max(40px, 50% - 660px);
+  width: 880px;
+  border-radius: 40%;
+  background: radial-gradient(#fff3d888, #fff3d800 78%);
+}
+
+.glow--snacks {
+  left: max(60px, 50% - 640px);
+  width: 840px;
+  background: repeating-linear-gradient(90deg, #e5325a00 0 40px, #e5325a7a 60px 74px, #e5325a00 96px 150px, #2f56e688 172px 190px, #2f56e600 214px 290px, #ffc5317a 310px 326px, #ffc53100 350px 420px);
+  mask-image: linear-gradient(#000, transparent);
+}
+
+.glow--neon {
+  left: calc(50% + 330px);
+  width: 300px;
+  border-radius: 50%;
+  background: radial-gradient(#ff4f78bf, #ff2d5e00 75%);
+}
+
+.scene {
+  position: relative;
+  zoom: var(--zoom);
+  width: min(1340px, 100% - 60px);
+  margin-bottom: 82px;
+  padding-top: 34px;
+  display: grid;
+  grid-template: "machine wall" auto / minmax(0, 1fr) 350px;
+  gap: 54px;
+}
+
+/* === Theme toggle ===
+   Same button as on the app pages, which keep it in the nav. */
+.theme-toggle {
+  position: absolute;
+  z-index: 5;
+  top: 18px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-color: color-mix(in srgb, var(--toggle) 35%, transparent);
+  background: var(--toggle-bg);
+  color: var(--toggle);
+}
+
+.theme-toggle:hover {
+  background: var(--toggle);
+  color: var(--street-edge);
+}
+
+/* === Neon sign === */
+.wall { grid-area: wall; }
+
+/* Stays level with the middle of the window when the machine is taller than it */
+.wall__pinned {
+  position: sticky;
+  top: max(76px, 50vh / var(--zoom) - 250px);
+}
+
+h1 {
+  width: min-content;
+  font: 400 142px/122px 'Tilt Neon', sans-serif;
+  letter-spacing: -0.01em;
+  color: var(--sign);
+  text-shadow: var(--sign-shadow);
+}
+
+.categories {
+  display: flex;
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.categories button {
+  padding: 0;
+  border-radius: 4px;
+  background: none;
+  font: 400 31px/44px 'Tilt Neon', sans-serif;
+  color: var(--category);
+  text-shadow: var(--category-shadow);
+  transition: transform 0.15s;
+}
+
+.categories button:hover {
+  background: none;
+  transform: scale(1.08);
+}
+
+.categories [aria-pressed="true"] {
+  text-decoration: underline var(--neon) 3px;
+  text-underline-offset: 8px;
+}
+
+.categories [data-category="games"] { --neon: #ff2d5e; }
+.categories [data-category="math"] { --neon: #8b5bff; }
+.categories [data-category="tools"] { --neon: #18c5d6; }
+
+.display {
+  height: 132px;
+  margin-top: 22px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: #0a0b1a;
+  box-shadow: 0 0 0 2px #3a3f66, inset 0 4px 16px #000;
+  font-family: 'DotGothic16', monospace;
+}
+
+.display__name {
+  font-size: 26px;
+  line-height: 29px;
+  color: #ffc168;
+  text-shadow: 0 0 9px #ff9a1f88;
+}
+
+.display__desc {
+  margin-top: 7px;
+  font-size: 17px;
+  line-height: 23px;
+  color: #f0b063;
+}
+
+/* === Machine === */
+.machine {
+  grid-area: machine;
+  align-self: end;
+  position: relative;
+  padding: 20px 20px 18px;
+  border-radius: 28px 28px 10px 10px;
+  background: var(--case);
+  box-shadow: inset 0 3px 0 #fff, inset 0 -10px 16px #7c84a355, var(--case-shadow);
+}
+
+/* Feet */
+.machine::before,
+.machine::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  width: 96px;
+  height: 13px;
+  border-radius: 0 0 5px 5px;
+  background: #0a0b18;
+}
+
+.machine::before { left: 44px; }
+.machine::after { right: 44px; }
+
+.glass {
+  position: relative;
+  overflow: hidden;
+  padding: 7px;
+  border-radius: 14px;
+  background: #1b1e33;
+  box-shadow: 0 0 0 2px #c4cadc, 0 0 60px #fff1cf59;
+}
+
+/* Reflections */
+.glass::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  inset: 7px;
+  border-radius: 9px;
+  pointer-events: none;
+  background: linear-gradient(112deg, #ffffff24 0 11%, transparent 11.2% 61%, #ffffff26 61.2% 69%, transparent 69.2% 71%, #ffffff1a 71.2% 73%, transparent 73.2%);
+}
+
+.shelves {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-radius: 9px;
+  list-style: none;
+  background: #fffaf0;
+}
+
+/* === One slot: a coil holding a snack, and the button under it === */
+.slot {
+  position: relative;
+  container-type: inline-size;
+  transition: opacity 0.2s;
+}
+
+.slot--games { --light: var(--games); }
+.slot--math { --light: var(--math); }
+.slot--tools { --light: var(--tools); }
+
+.slot a {
+  display: block;
+  outline: 0;
+  color: inherit;
+}
+
+.slot a:hover { text-decoration: none; }
+
+.slot__bay {
+  position: relative;
+  display: block;
+  height: 160px;
+  background:
+    linear-gradient(#fff 0 6px, transparent 6px),
+    linear-gradient(#fff, #fff0 26px),
+    radial-gradient(90% 70% at 50% 0, #fff 0, #fff0 100%),
+    linear-gradient(#fff6e2, #f3e6cb 70%, #d8c49b);
+}
+
+.slot__bay::before,
+.slot__bay::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -3px;
+  width: 140px;
+  height: 140px;
+  margin-left: -70px;
+  background: url(coil-back.svg) center / contain no-repeat;
+  pointer-events: none;
+}
+
+.slot__bay::after { background-image: url(coil-front.svg); }
+
+.slot__bay img {
+  position: absolute;
+  left: 50%;
+  bottom: 7px;
+  width: 114px;
+  height: auto;
+  margin-left: -57px;
+  filter: drop-shadow(0 5px 5px #4b2f0b59);
+  transition: transform 0.28s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+/* The next one in line, added by script.js */
+.slot__bay .next {
+  transform: translateY(-9px) scale(0.93);
+  filter: brightness(0.62) saturate(0.8);
+  transition: none;
+}
+
+.slot__button {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 8px 4px 11px;
+  background: linear-gradient(#fff, #e3e7f1);
+  box-shadow: inset 0 -4px 0 #aeb6c9, inset -1px 0 0 #c4cadc;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 15px;
+  color: #1c2036;
+}
+
+.slot__button::before {
+  content: "";
+  flex: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--light);
+  box-shadow: inset 0 2px 2px #fff8, 0 0 0 2px #fff, 0 0 0 3px #b8bfd0;
+}
+
+/* Long words such as "Visualizations" have to fit narrow slots */
+@container (max-width: 125px) {
+  .slot__button {
+    gap: 6px;
+    padding: 0 3px 4px 6px;
+    font-size: 12.5px;
+    line-height: 14px;
+  }
+
+  .slot__button::before {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+@container (max-width: 100px) {
+  .slot__button {
+    padding: 0 3px 4px 4px;
+    font-size: 11.5px;
+  }
+
+  .slot__button::before { display: none; }
+}
+
+/* Read by screen readers and shown on the display by the sign */
+.slot__desc {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.slot:has(a:hover, a:focus-visible) { z-index: 3; }
+
+.slot a:is(:hover, :focus-visible) img:not(.next) {
+  transform: translateY(-9px) scale(1.12) rotate(-3deg);
+}
+
+.slot a:is(:hover, :focus-visible) .slot__button {
+  background: var(--light);
+  box-shadow: inset 0 -4px 0 #0003, 0 0 22px var(--light);
+  color: #fff;
+}
+
+.slot a:is(:hover, :focus-visible) .slot__button::before {
+  background: #fff;
+  box-shadow: 0 0 10px #fff;
+}
+
+.slot.is-dropping { z-index: 4; }
+
+.slot--empty .slot__button {
+  color: #596079;
+  font-weight: 700;
+}
+
+.slot--empty { --light: #c3c9d8; }
+
+/* A category lit from the sign */
+.machine[data-lit="games"] .slot:not(.slot--games),
+.machine[data-lit="math"] .slot:not(.slot--math),
+.machine[data-lit="tools"] .slot:not(.slot--tools) { opacity: 0.22; }
+
+/* === Drawer and coin slot === */
+.base {
+  display: flex;
+  gap: 18px;
+  height: 74px;
+  margin-top: 16px;
+}
+
+.drawer {
+  flex: 1;
+  padding: 8px;
+  border-radius: 12px;
+  background: #14172a;
+  box-shadow: 0 0 0 2px #c4cadc, inset 0 10px 16px #000;
+}
+
+.drawer__flap {
+  height: 100%;
+  border-radius: 7px;
+  background: linear-gradient(#5b6382cc, #2a2f49cc);
+  box-shadow: inset 0 2px 0 #98a1c2;
+  transform-origin: top;
+}
+
+.coins {
+  position: relative;
+  width: 150px;
+  border-radius: 12px;
+  background: linear-gradient(#dfe3ee, #bcc3d6);
+  box-shadow: inset 0 2px 0 #fff, 0 0 0 2px #c4cadc;
+}
+
+.coins__slot {
+  position: absolute;
+  inset: 0;
+  width: 7px;
+  height: 38px;
+  margin: auto;
+  border-radius: 4px;
+  background: #14172a;
+  box-shadow: 0 0 0 6px #8d95ad;
+}
+
+.coins__tape {
+  position: absolute;
+  inset: 0;
+  width: 118px;
+  height: 31px;
+  margin: auto;
+  transform: rotate(-7deg);
+  background: #f7ecc4f0;
+  clip-path: polygon(0 0, 2% 14%, 0 28%, 2% 44%, 0 60%, 2% 78%, 0 100%, 100% 100%, 98% 84%, 100% 66%, 98% 50%, 100% 32%, 98% 16%, 100% 0);
+  font: 400 21px/30px 'Permanent Marker', cursive;
+  text-align: center;
+  color: #26211a;
+}
+
+/* === Tablet: the sign moves above the machine === */
+@media (max-width: 1180px) {
+  .scene {
+    grid-template: "wall" auto "machine" auto / minmax(0, 1fr);
+    gap: 20px;
+    padding-top: 26px;
+  }
+
+  .wall { padding: 0 64px 0 10px; }
+
+  .wall__pinned {
+    position: relative;
+    top: 0;
+  }
+
+  h1 {
+    width: auto;
+    font-size: min(104px, 11vw);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .categories { margin-top: 14px; }
+
+  .display {
+    position: absolute;
+    top: 4px;
+    right: 0;
+    width: min(340px, 40%);
+    margin: 0;
+  }
+}
+
+/* === Phone: three snacks to a shelf === */
+@media (max-width: 760px) {
+  .scene {
+    width: calc(100% - 20px);
+    margin-bottom: 34px;
+    gap: 14px;
+  }
+
+  .wall { padding: 0 8px; }
+  h1 { font-size: min(72px, 17vw); }
+
+  .categories {
+    gap: 26px;
+    margin-top: 12px;
+  }
+
+  .categories button { font-size: 27px; }
+  .display { display: none; }
+
+  .theme-toggle {
+    top: 38px;
+    right: 12px;
+  }
+
+  .machine {
+    padding: 11px 11px 12px;
+    border-radius: 20px 20px 8px 8px;
+  }
+
+  .glass { padding: 5px; }
+  .shelves { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .slot--wide-only { display: none; }
+  .slot__bay { height: 132px; }
+
+  .slot__bay::before,
+  .slot__bay::after {
+    bottom: 0;
+    width: 112px;
+    height: 112px;
+    margin-left: -56px;
+  }
+
+  .slot__bay img {
+    width: 94px;
+    margin-left: -47px;
+  }
+
+  .slot__button { height: 48px; }
+
+  .base {
+    gap: 10px;
+    height: 62px;
+    margin-top: 11px;
+  }
+
+  .coins { width: 106px; }
+
+  .coins__tape {
+    width: 90px;
+    height: 27px;
+    font-size: 17px;
+    line-height: 26px;
+  }
+
+  .ground { height: 46px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slot,
+  .slot__bay img,
+  .categories button { transition: none; }
+}

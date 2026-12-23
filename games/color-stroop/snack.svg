@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150">
+  <defs>
+    <clipPath id="bagclip"><path d="M13 21C7 52 7 104 13 136H107C113 104 113 52 107 21Z"/></clipPath>
+    <linearGradient id="bagshade"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".14" stop-color="#000" stop-opacity=".04"/><stop offset=".22" stop-color="#fff" stop-opacity=".42"/><stop offset=".34" stop-color="#fff" stop-opacity="0"/><stop offset=".76" stop-color="#000" stop-opacity="0"/><stop offset=".86" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>
+    <pattern id="crimp" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="2" height="4" fill="#fff" fill-opacity=".24"/><rect x="2" width="2" height="4" fill="#000" fill-opacity=".14"/></pattern>
+  </defs>
+  <path d="M13 9L16.4 6L19.7 9L23.1 6L26.4 9L29.8 6L33.1 9L36.5 6L39.9 9L43.2 6L46.6 9L49.9 6L53.3 9L56.6 6L60 9L63.4 6L66.7 9L70.1 6L73.4 9L76.8 6L80.1 9L83.5 6L86.9 9L90.2 6L93.6 9L96.9 6L100.3 9L103.6 6L107 9L107 22H13Z" fill="#22262e"/>
+  <path d="M13 135H107V146L103.6 149L100.3 146L96.9 149L93.6 146L90.2 149L86.9 146L83.5 149L80.1 146L76.8 149L73.4 146L70.1 149L66.7 146L63.4 149L60 146L56.6 149L53.3 146L49.9 149L46.6 146L43.2 149L39.9 146L36.5 149L33.1 146L29.8 149L26.4 146L23.1 149L19.7 146L16.4 149L13 146Z" fill="#22262e"/>
+  <path d="M13 9H107V22H13Z M13 135H107V146H13Z" fill="url(#crimp)"/>
+  <g clip-path="url(#bagclip)">
+    <rect width="120" height="150" fill="#fbf7ee"/>
+    <g transform="translate(60 43) scale(.833)" fill="none" stroke="#e5322d" stroke-width="7.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M0 0H6A4.4 4.4 0 0 1 6 8.8H0M6 8.8H6.7A4.6 4.6 0 0 1 6.7 18H0V0" transform="translate(-35.1 0)"/>
+      <path d="M0 0V18H9" transform="translate(-14.2 0)"/>
+      <path d="M0 0V11.5A6 6.5 0 0 0 12 11.5V0" transform="translate(4.2 0)"/>
+      <path d="M9.5 0H0V18H9.5M0 9H8" transform="translate(25.6 0)"/>
+    </g>
+    <g transform="translate(60 72) scale(.833)" fill="none" stroke="#1f9d55" stroke-width="7.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M0 18V0H6A5 5 0 0 1 6 10.2H0M6.5 10.2L11.5 18" transform="translate(-27.75 0)"/>
+      <path d="M9.5 0H0V18H9.5M0 9H8" transform="translate(-5.25 0)"/>
+      <path d="M0 0H4.5A8.5 9 0 0 1 4.5 18H0Z" transform="translate(15.25 0)"/>
+    </g>
+    <g transform="translate(60 102) scale(.778)" fill="none" stroke="#2457e6" stroke-width="6.69" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M12.3 4.2A6.6 9 0 1 0 13 11V9.8H8" transform="translate(-43.35 0)"/>
+      <path d="M0 18V0H6A5 5 0 0 1 6 10.2H0M6.5 10.2L11.5 18" transform="translate(-22.55 0)"/>
+      <path d="M9.5 0H0V18H9.5M0 9H8" transform="translate(-3.25 0)"/>
+      <path d="M9.5 0H0V18H9.5M0 9H8" transform="translate(14.05 0)"/>
+      <path d="M0 18V0L12 18V0" transform="translate(31.35 0)"/>
+    </g>
+    <rect width="120" height="150" fill="url(#bagshade)"/>
+    <path d="M20 22Q30 34 24 50M42 22Q40 30 46 36M84 22Q80 32 88 40M100 135Q92 124 98 108M60 135Q58 127 64 122M26 135Q34 124 30 114" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="2" stroke-linecap="round"/>
+    <path d="M24 22Q34 34 29 50M88 22Q85 32 92 39M95 135Q88 124 93 110M31 135Q38 125 35 116" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

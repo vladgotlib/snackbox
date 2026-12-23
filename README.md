@@ -25,14 +25,15 @@ Then open `http://localhost:8000` (or whichever port your server uses).
 ## Project Structure
 
 ```
-index.html          — Front page listing all items
+index.html          — Front page: a vending machine stocked with every item
+home/               — Styles, script and coil art for the front page
 games/              — Browser games (each in its own subdirectory)
 tools/              — Small utilities
 math/               — Calculators and math visualizations
 shared/             — Shared CSS/JS (nav, theme, layout)
 ```
 
-Each item is fully self-contained in its own subdirectory with `index.html`, `style.css`, and `script.js`.
+Each item is fully self-contained in its own subdirectory with `index.html`, `style.css`, and `script.js`, plus `snack.svg`, its picture in the vending machine.
 
 ## Deployment
 

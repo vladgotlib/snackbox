@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150">
+  <defs>
+    <linearGradient id="canshade"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".16" stop-color="#fff" stop-opacity=".05"/><stop offset=".27" stop-color="#fff" stop-opacity=".62"/><stop offset=".38" stop-color="#fff" stop-opacity=".04"/><stop offset=".72" stop-color="#000" stop-opacity=".08"/><stop offset=".9" stop-color="#000" stop-opacity=".34"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
+  </defs>
+  <path d="M50 6H70V40Q70 52 82 60Q92 68 92 82V136Q92 148 80 148H40Q28 148 28 136V82Q28 68 38 60Q50 52 50 40Z" fill="#5d1433"/>
+  <rect x="48" y="4" width="24" height="24" rx="3" fill="#f2a541"/>
+  <rect x="28" y="80" width="64" height="50" fill="#fff1dc"/>
+  <path d="M30 122C46 122 46 90 58 90S74 112 90 118" fill="none" stroke="#ec4c7c" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="58" cy="90" r="5.5" fill="#5d1433"/>
+  <path d="M50 6H70V40Q70 52 82 60Q92 68 92 82V136Q92 148 80 148H40Q28 148 28 136V82Q28 68 38 60Q50 52 50 40Z" fill="url(#canshade)"/>
+</svg>
