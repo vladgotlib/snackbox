@@ -7,6 +7,9 @@
   <script>
     (function(){var t=localStorage.getItem('snackbox-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)})();
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="../../shared/style.css">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -17,47 +20,52 @@
     <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">&#9790;</button>
   </header>
 
-  <div class="app-container">
-    <p class="tagline">
-      Learn the flags of the world with the
-      <a href="https://kidsactivitiesblog.com/3490/what-is-missing/" target="_blank" rel="noopener">missing item</a>
-      method: memorize four flags, then name the one that goes missing.
-    </p>
+  <main class="stage" id="stage">
+    <canvas id="view" role="img" aria-label="A stamp album open on a green desk, with four flag stamps on the page and your own collection below."></canvas>
+    <ul class="sr" id="read" aria-label="Stamps on the page"></ul>
 
-    <div class="scorebar">
-      <span class="score">Streak <b id="streak">0</b></span>
-      <span class="score">Best <b id="best">&mdash;</b></span>
-    </div>
+    <button type="button" class="shelf" id="shelf"><span>Your album</span> <b id="count">0</b> of <span id="total">197</span></button>
 
-    <div class="stage">
-      <div class="countdown" aria-hidden="true"><i id="countdownBar"></i></div>
+    <form class="ask" id="ask" autocomplete="off" hidden>
+      <label class="sr" for="guess">Which country is missing?</label>
+      <input id="guess" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="list"
+             placeholder="Which country?" spellcheck="false" autocapitalize="words" autocorrect="off" enterkeyhint="go">
+      <ul class="list" id="list" role="listbox" aria-label="Countries" hidden></ul>
+    </form>
 
-      <div class="flag-grid" id="flagGrid"></div>
-
-      <div class="controls">
-        <div class="play-row" id="playRow">
-          <button type="button" id="playEasy">Easy</button>
-          <button type="button" id="playHard">Hard</button>
-          <p class="mode-hint">
-            <b>Easy:</b> the mystery flag stays visible &mdash; name it.<br>
-            <b>Hard:</b> the flag is hidden too &mdash; remember which one is gone.
-          </p>
+    <div class="bar">
+      <div class="score">
+        <span>Streak <b id="streak">0</b></span>
+        <span>Best <b id="best">0</b></span>
+      </div>
+      <div class="mid">
+        <p class="say" id="say" role="status">Memorize four stamps. One goes missing. Name it.</p>
+        <div class="clock" id="clock" aria-hidden="true" hidden><i id="hand"></i></div>
+        <div class="controls" id="controls">
+          <fieldset class="mode" id="mode">
+            <legend class="sr">Difficulty</legend>
+            <label><input type="radio" name="mode" value="easy" checked><span>Easy</span></label>
+            <label><input type="radio" name="mode" value="hard"><span>Hard</span></label>
+          </fieldset>
+          <button type="button" class="go" id="go">Start</button>
         </div>
-
-        <form class="guess-row" id="guessForm" autocomplete="off" hidden>
-          <label for="guessInput">Which country is missing?</label>
-          <div class="guess-controls">
-            <input id="guessInput" type="text" list="countryList"
-                   placeholder="Start typing a country&hellip;" spellcheck="false">
-            <button type="submit">Guess</button>
-          </div>
-        </form>
-        <datalist id="countryList"></datalist>
-
-        <p class="result" id="result" role="status" aria-live="polite" hidden></p>
+        <button type="button" class="pass" id="pass" hidden>Show me</button>
+        <p class="fine" id="fine">Easy: the flag stays, but its name goes. Hard: the whole stamp goes. Based on the <a href="https://kidsactivitiesblog.com/3490/what-is-missing/" target="_blank" rel="noopener">missing item</a> memory game.</p>
+      </div>
+      <div class="side">
+        <button type="button" class="snd" id="snd" aria-pressed="true">Sound on</button>
       </div>
     </div>
-  </div>
+  </main>
+
+  <dialog class="album" id="album" aria-labelledby="albumTitle">
+    <header>
+      <h2 id="albumTitle">Your album</h2>
+      <p id="albumCount"></p>
+      <button type="button" class="go" id="shut">Back to the game</button>
+    </header>
+    <ol class="spaces" id="spaces"></ol>
+  </dialog>
 
   <script src="../../shared/theme.js"></script>
   <script src="script.js"></script>
