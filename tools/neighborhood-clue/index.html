@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neighborhood Clue — Snackbox</title>
+  <script>
+    (function(){var t=localStorage.getItem('snackbox-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Covered+By+Your+Grace&display=swap">
+  <link rel="stylesheet" href="../../shared/style.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a href="../../" class="nav__back"><span aria-hidden="true">&larr;</span> Home</a>
+    <h1 class="nav__title">Neighborhood Clue</h1>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">&#9790;</button>
+  </header>
+
+  <main class="room">
+    <div class="table" id="table" data-state="empty">
+      <form class="envelope" id="search" role="search">
+        <p class="envelope__count" aria-hidden="true"><b>24</b> photos</p>
+        <label class="envelope__ask" for="place">Where to?</label>
+        <input id="place" name="q" type="search" placeholder="Address, zip or city" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" maxlength="200" required>
+        <label for="within">How far out</label>
+        <select id="within" name="within">
+          <option value="">Whole place</option>
+          <option value="0.5">Half a mile</option>
+          <option value="1">1 mile</option>
+          <option value="3">3 miles</option>
+          <option value="10">10 miles</option>
+          <option value="25">25 miles</option>
+        </select>
+        <button class="envelope__go" type="submit">Look around</button>
+
+        <div class="envelope__found" id="found" hidden>
+          <p id="found-place"></p>
+          <p id="found-years"></p>
+          <button class="envelope__again" type="button" id="again">New roll</button>
+          <small>24 different photos of the same place</small>
+        </div>
+      </form>
+
+      <div class="film" id="film"></div>
+
+      <section class="where" id="where" aria-label="Where the photos were taken" hidden>
+        <div class="where__map" id="map"></div>
+        <p class="where__empty" id="empty-land"></p>
+        <p class="where__credit">Photos and map from Google. Sights from Wikipedia.</p>
+      </section>
+    </div>
+    <p class="status" id="status" role="status"></p>
+  </main>
+
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+    <img id="viewer-photo" alt="" width="640" height="427">
+    <div class="viewer__edge">
+      <p><b id="viewer-number"></b> <span id="viewer-title"></span> <span id="viewer-date"></span></p>
+      <a id="viewer-walk" target="_blank" rel="noopener">Walk around here in Google Maps</a>
+    </div>
+    <button class="viewer__button viewer__button--back" type="button" id="viewer-back" aria-label="Previous photo">&#8249;</button>
+    <button class="viewer__button viewer__button--next" type="button" id="viewer-next" aria-label="Next photo">&#8250;</button>
+    <button class="viewer__button viewer__button--close" type="button" id="viewer-close" aria-label="Close">&times;</button>
+  </dialog>
+
+  <script src="../../shared/theme.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
