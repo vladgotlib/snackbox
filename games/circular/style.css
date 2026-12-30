@@ -1,0 +1,92 @@
+/* Circular keeps its own palette and type: a classroom blackboard with the morning sun on it. Layout: the
+   nav on top, then one canvas filling the rest of the screen. script.js draws the board, the chalk, the
+   compass and the wooden tray; the best mark, the eraser button and the sound button sit on the tray.
+   Single committed look, so the page is the same in both site themes.
+   This sheet loads after shared/style.css, so equal-specificity rules here win by source order. */
+:root {
+  color-scheme: dark;
+  --slate: #1d2122;
+  --slate-deep: #15191a;
+  --chalk: #f2f0e7;
+  --dim: #a3aaa6;
+  --yellow: #ffd65c;
+  --f: Sriracha, "Segoe Print", "Bradley Hand", "Chalkboard SE", cursive;
+  --tray: 60px;          /* height of the tray; script.js sets it with the layout */
+}
+/* Snackbox nav and theme toggle pick up this page's palette in both themes. */
+:root,
+:root[data-theme="dark"] {
+  --color-bg: var(--slate); --color-bg-secondary: var(--slate-deep); --color-text: var(--chalk);
+  --color-text-secondary: var(--dim); --color-border: #2c3233;
+  --color-accent: var(--yellow); --color-accent-hover: var(--yellow);
+}
+.sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+html, body { height: 100%; }
+html { background: var(--slate); }
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 0;
+  background: var(--slate);
+  color: var(--chalk);
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.nav { flex: none; }
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  font-family: var(--f);
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#view {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  display: block;
+  touch-action: none;
+}
+#view.chalk { cursor: none; }          /* the stick of chalk is the cursor */
+
+/* ---------- on the tray ---------- */
+.tray {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--tray);
+  padding: 8px max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  font-size: 18px;
+  line-height: 1;
+  color: #fff3df;
+  text-shadow: 0 1px 2px #2b1608cc;
+}
+.best b { font-weight: 400; font-size: 1.45em; margin-left: .15em; }
+.tray button {
+  pointer-events: auto;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-shadow: inherit;
+}
+.snd { padding: 12px 0 12px 12px; white-space: nowrap; }
+.snd:hover { color: var(--yellow); }
+/* An empty button over the eraser that script.js draws in the tray. */
+.wipe {
+  position: absolute;
+  left: 50%; top: 0;
+  width: 116px; height: 100%;
+  padding: 0;
+  transform: translateX(-50%);
+}
+.tray button:focus-visible { outline: 2px solid var(--yellow); outline-offset: -3px; border-radius: 4px; }

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Circular — Snackbox</title>
+  <script>
+    (function(){var t=localStorage.getItem('snackbox-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sriracha&display=swap">
+  <link rel="stylesheet" href="../../shared/style.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a href="../../" class="nav__back"><span aria-hidden="true">&larr;</span> Home</a>
+    <h1 class="nav__title">Circular</h1>
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">&#9790;</button>
+  </header>
+
+  <main class="stage" id="stage">
+    <canvas id="view" role="img" aria-label="A blackboard. Press and drag to draw a circle in chalk, then lift to have it marked."></canvas>
+    <p class="sr" id="say" role="status"></p>
+
+    <div class="tray">
+      <span class="best">Best <b id="best">0</b></span>
+      <button type="button" class="wipe" id="wipe" aria-label="Wipe the board" title="Wipe the board"></button>
+      <button type="button" class="snd" id="snd" aria-pressed="true">Sound on</button>
+    </div>
+  </main>
+
+  <script src="../../shared/theme.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
